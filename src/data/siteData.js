@@ -19,7 +19,7 @@ export const PHONE = "760-299-5187";
 export const PHONE_LINK = "tel:7602995187";
 export const trackPhoneClick = () => { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'phone_call_click' }); };
 export const BUSINESS_NAME = "Peace Solar & Window Cleaning";
-export const DOMAIN = "https://peace-services.com";
+export const DOMAIN = "https://www.peace-services.com";
 
 export const AREAS = [
   { slug: "palm-desert", name: "Palm Desert", description: "The heart of the Coachella Valley and our most active service area. Palm Desert homeowners rely on Peace for crystal-clear windows and peak solar panel performance year-round." },
@@ -91,7 +91,7 @@ Our most popular option is the Quarterly Pro Package. Your cleanings are automat
     icon: "Wind",
     img: "https://lh3.googleusercontent.com/d/1s3U7p1MWwh0F2vbeerpAl1OLVRhMo41E",
     metaTitle: "Window Cleaning in Coachella Valley | Peace Solar & Window",
-    metaDescription: "Professional window cleaning in Palm Desert, La Quinta, Indio & Coachella Valley. Interior & exterior. Streak-free guaranteed. 200+ 5-star reviews. Free quotes!",
+    metaDescription: "Professional window cleaning in Palm Desert, La Quinta, Indio & Coachella Valley. Interior & exterior. Streak-free guaranteed. 290+ 5-star reviews. Free quotes!",
     heroHeadline: "Crystal Clear Windows, Guaranteed",
     heroSubtext: "Desert dust, hard water stains, and mineral buildup don't stand a chance. Our professional window cleaning leaves every pane streak-free and sparkling — inside and out.",
     sections: [
@@ -186,7 +186,7 @@ If you've noticed any of these signs, don't wait. Bird damage compounds quickly 
         photo: { src: "/images/bird-proofing/mesh-long-run.jpg", alt: "Long run of bird proofing mesh sealing the gap under clean solar panels", caption: "Every edge sealed. Clean panels, nothing nesting underneath." }
       }
     ],
-    faqCta: { heading: "Ready to get the birds out for good?", sub: "Free estimate, up to a 5-year bird-free guarantee, and 250+ five-star reviews across the Coachella Valley." },
+    faqCta: { heading: "Ready to get the birds out for good?", sub: "Free estimate, up to a 5-year bird-free guarantee, and 290+ five-star reviews across the Coachella Valley." },
     faq: [
       { q: "Will bird proofing damage my solar panels or roof?", a: "No. Our critter guards attach with specialized clips that don't require drilling into your roof or panels. Your solar warranty stays fully intact." },
       { q: "How long does bird proofing last?", a: "Our special material galvanized mesh PVC critter guards are designed for the desert climate and typically last as long as your solar system. Material is extremely important to install, to prevent the problem getting worse. They're UV-resistant and rated for high winds." },

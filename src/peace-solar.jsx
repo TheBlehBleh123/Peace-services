@@ -371,7 +371,7 @@ export default function App() {
                   textShadow:"2px 2px 8px rgba(0,0,0,.7)", letterSpacing:"-.01em",
                 }}>Join the Peace Family</h2>
                 <p style={{fontFamily:fontSans,fontSize:16,color:C.cream,opacity:.9,lineHeight:1.6,fontWeight:400,textShadow:"1px 1px 4px rgba(0,0,0,.8)"}}>
-                  Over 950 families in the Coachella Valley trust PEACE for their window and solar cleaning needs.
+                  Over 850 families in the Coachella Valley trust PEACE for their window and solar cleaning needs.
                 </p>
               </div>
               <div className="stats-row" style={{display:"flex",gap:14}}>
@@ -505,7 +505,7 @@ export default function App() {
               <div style={{display:"flex",gap:2}}>
                 {[...Array(5)].map((_,i)=><Star key={i} size={16} fill="#FBBC05" color="#FBBC05"/>)}
               </div>
-              <span style={{fontFamily:fontDisplay,fontSize:13,fontWeight:700}}>5.0 — Rated by 200+ families</span>
+              <span style={{fontFamily:fontDisplay,fontSize:13,fontWeight:700}}>5.0 — Rated by 290+ families</span>
             </div>
             <p style={{fontFamily:fontSans,fontSize:14,color:`${C.navy}88`,marginTop:8}}>
               Real reviews from real homeowners across the Coachella Valley

@@ -1,14 +1,16 @@
-import { useEffect } from "react";
+import { useContext, useEffect } from "react";
+import { SeoContext } from "../lib/seoContext";
 import { DOMAIN, BUSINESS_NAME } from "../data/siteData";
 
 /**
  * SEOHead — updates document <head> for each route.
- * Since this is a client-side React app (not SSR), this sets meta tags
- * dynamically for social sharing and search engine crawlers that execute JS.
- *
- * For full SSR SEO, migrate to Next.js or Astro in the future.
+ * At build time scripts/prerender.mjs writes these tags into each page's HTML (so every crawler sees them);
+ * in the browser this effect keeps them right as you move between pages.
  */
 export default function SEOHead({ title, description, path = "/", schema }) {
+  // Prerender (scripts/prerender.mjs): hand the tags to the build so they're in the page's HTML from the start.
+  const report = useContext(SeoContext);
+  if (report) report({ title, description, path, schema });
   useEffect(() => {
     // Title
     document.title = title;
