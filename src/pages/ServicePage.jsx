@@ -209,7 +209,7 @@ export default function ServicePage({ onQuizOpen }) {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 16 }}>
             {AREAS.map((area, i) => (
               <Reveal key={area.slug} delay={i * 0.06} style={{ height: "100%" }}>
-                <Link to={`/areas/${area.slug}`} style={{
+                <Link to={slug === "window-cleaning" ? `/window-cleaning/${area.slug}` : `/areas/${area.slug}`} style={{
                   display: "block", height: "100%",
                   padding: "20px 24px", background: C.offwhite, borderRadius: 14,
                   textDecoration: "none", color: C.navy, fontFamily: fontDisplay,

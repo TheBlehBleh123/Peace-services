@@ -135,8 +135,9 @@ export default function AreaPage({ onQuizOpen }) {
 
   const otherAreas = AREAS.filter(a => a.slug !== slug);
 
-  const metaTitle = `${area.name} Solar & Window Cleaning | ${BUSINESS_NAME}`;
-  const metaDesc = `Professional solar panel cleaning, window cleaning & bird proofing in ${area.name}, CA. Serving ${details.neighborhoods.split(",").slice(0,3).join(",")} & more. 5-star rated. Free quotes!`;
+  // City hub. "window cleaning <city>" belongs to /window-cleaning/<city>, so this title leads with solar + bird.
+  const metaTitle = `${area.name} Solar Panel Cleaning & Bird Proofing | ${BUSINESS_NAME}`;
+  const metaDesc = `Solar panel cleaning, bird proofing, window cleaning & holiday lighting in ${area.name}, CA. Serving ${details.neighborhoods.split(",").slice(0,3).join(",")} & more. 290+ five-star reviews. Free quotes!`;
 
   const schema = {
     "@context": "https://schema.org",
@@ -223,7 +224,7 @@ export default function AreaPage({ onQuizOpen }) {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 20 }}>
             {SERVICES.map((s, i) => (
               <Reveal key={s.slug} delay={i * 0.08} style={{ height: "100%" }}>
-                <Link to={`/services/${s.slug}`} style={{
+                <Link to={s.slug === "window-cleaning" ? `/window-cleaning/${area.slug}` : `/services/${s.slug}`} style={{
                   display: "block", height: "100%",
                   padding: 28, background: C.white, borderRadius: 20, textDecoration: "none", color: C.navy,
                   boxShadow: "0 4px 16px rgba(0,0,0,.05)", transition: "transform .3s",

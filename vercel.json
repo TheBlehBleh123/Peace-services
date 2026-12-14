@@ -3,6 +3,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/window-cleaning/california/:city(palm-desert|la-quinta|indio|rancho-mirage|cathedral-city|coachella|indian-wells|bermuda-dunes|palm-springs|desert-hot-springs)",
+      "destination": "/window-cleaning/:city",
+      "permanent": true
+    },
+    {
       "source": "/solar-cleaning/california/:path*",
       "destination": "/services/solar-panel-cleaning",
       "permanent": true
