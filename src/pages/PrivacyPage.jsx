@@ -53,7 +53,7 @@ export default function PrivacyPage() {
 
         <Section id="newsletter" title="Our email newsletter">
           <p style={p}>
-            We send home care tips, seasonal reminders and offers about every two weeks. You can join by checking the newsletter box on our quote form.
+            We send home care tips, seasonal reminders and offers about every two weeks. You can join by checking the offers box on our quote form.
             The box is optional, and you can get a quote without it. If you're a customer or asked us for a quote another way, we may also email you about our services.
           </p>
           <p style={p}>Every newsletter has an unsubscribe link. Use it, or just reply and ask us to stop. We'll take you off within 10 business days. We may still email you about a quote, job or bill.</p>
