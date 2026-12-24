@@ -1,620 +1,69 @@
+// Home page. Shared pieces live in components/Kit.jsx, the menu and footer in components/Layout.jsx, styles in styles/site.css.
 import { STATS } from "./data/siteStats.js";
-import { useState, useRef, useEffect, useCallback } from "react";
-import { Link } from "react-router-dom";
-import {
-  Check, X, Star, ArrowRight, Sun, Wind, Snowflake,
-  ShieldCheck, Users, Heart, Menu, Phone, XIcon,
-  ChevronLeft, Zap, Calendar, Info, Sparkles,
-} from "lucide-react";
-import QuizModal from "./components/QuizModal";
-import { useGoogleReviews, GoogleG, ReviewCard, ReviewMarquee } from "./components/ReviewMarquee";
-import { FooterCityLinks } from "./components/Layout";
-import { ADDRESS, IMG, trackPhoneClick } from "./data/siteData";
+import { IMG } from "./data/siteData";
+import { Badge, CallButton, Clip, Counters, PauseButton, Plans, Wall } from "./components/Kit";
+import { HomeReviews } from "./components/ReviewMarquee";
+import { ServiceAreas } from "./components/Layout";
 
-/*
-  ╔══════════════════════════════════════════════════════════════╗
-  ║  GHL WEBHOOK — paste your Inbound Webhook URL below          ║
-  ╚══════════════════════════════════════════════════════════════╝
-*/
-const GHL_WEBHOOK_URL = "https://services.leadconnectorhq.com/hooks/EmqV3yHGqNtAgSD5vZXQ/webhook-trigger/2f29cb6a-7ba0-4132-88e4-53c79c2fd356";
+const SERVICES = [
+  { to: "/services/window-cleaning", title: "Window Cleaning", img: "/media/window.jpg", clip: "window", text: "Clean glass inside and out, with frames, sills and screens." },
+  { to: "/services/solar-panel-cleaning", title: "Solar Cleaning", img: "/media/solar.jpg", clip: "solar", text: "Dust and droppings washed off with purified water and soft brushes." },
+  { to: "/services/bird-proofing", title: "Bird Proofing", img: "/media/bird.jpg", clip: "bird", text: "Pigeon nests cleared and the gap under your panels sealed with mesh." },
+  { to: "/services/holiday-lighting", title: "Holiday Lighting", img: "/media/lights.jpg", clip: "lights", text: "Christmas lights provided, installed, taken down and stored." },
+].map(s => ({ ...s, alt: `${s.title} services in Coachella Valley` }));
 
-const C = { navy:"#3d4b65", sage:"#8a9d89", cream:"#f4f1ea", offwhite:"#e6e6e6", white:"#ffffff" };
-const fontSerif = `"Fraunces","Playfair Display",Georgia,serif`;
-const fontSans = `"Inter",system-ui,-apple-system,sans-serif`;
-const fontDisplay = `"Space Grotesk",sans-serif`;
+const VALUES = [
+  { t: "Trustworthy", d: "We are stable and honest, and this is our foundation. No hidden fees, just clear results.", paths: ["M12 2l8 3v6c0 5-3.4 8.600-8 11-4.600-2.400-8-6-8-11V5z", "M8.500 12l2.500 2.500 4.500-5"] },
+  { t: "Ambitious", d: "We are developing, and you will notice it every time you contact us. Constantly improving our craft.", paths: ["M3 20l6-8 4 4 8-12", "M15 4h6v6"] },
+  { t: "Attentive", d: "Our standard is to always keep excellent quality. We sweat the small stuff so you don't have to.", paths: ["M12 21C5 16 2 12.500 2 8.500A5 5 0 0 1 12 6a5 5 0 0 1 10 2.500c0 4-3 7.500-10 12.500z"] },
+];
 
-/* ═══ GLOBAL STYLES ═══ */
-const GlobalStyles = () => (
-  <style>{`
-    @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap');
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
-    body{overflow-x:hidden}
-    @keyframes marquee-left{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-    @keyframes marquee-right{0%{transform:translateX(-50%)}100%{transform:translateX(0)}}
-    @keyframes heroReveal{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
-    @keyframes scalePulse{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
-    @keyframes kenburns{0%{transform:scale(1)}100%{transform:scale(1.06)}}
-
-    .fade-in-up{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
-    .fade-in-up.visible{opacity:1;transform:translateY(0)}
-
-    /* Staggered pricing cards — slide up + scale */
-    .price-card{opacity:0;transform:translateY(50px) scale(.96);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
-    .price-card.visible{opacity:1;transform:translateY(0) scale(1)}
-
-    .hero-anim{animation:heroReveal 1s cubic-bezier(.22,1,.36,1) forwards}
-    .hero-anim-d1{animation:heroReveal .6s .2s cubic-bezier(.22,1,.36,1) both}
-    .hero-anim-d2{animation:scalePulse .7s .5s cubic-bezier(.22,1,.36,1) both}
-
-    /* Ken Burns slow zoom on service cards */
-    .svc-card img{animation:kenburns 20s ease-in-out infinite alternate;transition:transform .8s cubic-bezier(.22,1,.36,1)}
-    .svc-card:hover img{transform:scale(1.12)!important;animation-play-state:paused}
-    .svc-card{transition:transform .4s cubic-bezier(.22,1,.36,1)}
-    .svc-card:hover{transform:translateY(-8px)}
-
-    /* Review card hover lift + marquee pause */
-    .review-card{transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease}
-    .review-card:hover{transform:translateY(-6px);box-shadow:0 12px 36px rgba(0,0,0,.1)!important}
-    .marquee-track{display:flex;gap:20;width:max-content}
-    .marquee-wrap:hover .marquee-track{animation-play-state:paused!important}
-
-    /* Value prop icon float */
-    .val-icon{transition:transform .3s ease}
-
-    @media(min-width:769px){.mob-only{display:none!important}}
-    @media(max-width:768px){.desk-only{display:none!important}}
-    .hero-h1{font-size:clamp(34px,6.5vw,80px)}
-    .hero-sub{font-size:clamp(15px,2vw,20px)}
-    .hero-img-wrap{height:75vh}
-    .hero-btm-h2{font-size:clamp(24px,4vw,48px)}
-    .vals-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
-    .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-    .svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-    .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-    @media(max-width:1024px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:768px){
-      .sec-hero-text{padding-top:90px!important}
-      .nav-logo{height:80px!important}
-      .hero-photo{object-position:center 90%!important}
-      .hero-img-wrap{height:55vh;border-radius:20px!important}
-      .hero-bottom{flex-direction:column!important;align-items:center!important;text-align:center!important;padding:60px 20px 20px!important}
-      .stats-row{width:100%;justify-content:center}
-      .stat-box{flex:1;padding:14px 16px!important;min-width:auto!important;border-radius:14px!important}
-      .stat-num{font-size:26px!important}
-      .stat-lbl{font-size:8px!important;letter-spacing:.15em!important}
-      .vals-grid{grid-template-columns:1fr;gap:40px}
-      .price-grid{grid-template-columns:1fr;gap:20px}
-      .svc-grid{grid-template-columns:1fr;gap:16px}
-      .story-grid{grid-template-columns:1fr;gap:40px}
-      .footer-row{flex-direction:column!important;text-align:center}
-      .cta-main{font-size:15px!important;padding:18px 32px!important;letter-spacing:.1em!important}
-    }
-  `}</style>
+// Written once per layout (over the photo on computers, under it on phones), as it always has been.
+const Join = ({ className }) => (
+  <div className={`over ${className}`}>
+    <div><h2>Join the Peace Family</h2><p>Over {STATS.families} families in the Coachella Valley trust PEACE for their window and solar cleaning needs.</p></div>
+    <Counters />
+  </div>
 );
 
-const Grain = () => (
-  <div style={{position:"fixed",inset:0,pointerEvents:"none",zIndex:9999,opacity:.022,
-    backgroundImage:`url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`}}/>
-);
-
-/* ═══ HOOKS ═══ */
-const useFadeIn = (delay=0, cls="fade-in-up") => {
-  const ref = useRef(null);
-  useEffect(() => {
-    const el = ref.current; if (!el) return;
-    el.style.transitionDelay = `${delay}s`;
-    const obs = new IntersectionObserver(([e])=>{if(e.isIntersecting){el.classList.add("visible");obs.unobserve(el)}},{threshold:.15});
-    obs.observe(el);
-    return ()=>obs.disconnect();
-  }, [delay]);
-  return ref;
-};
-
-const FadeIn = ({children,delay=0})=>{const ref=useFadeIn(delay);return<div ref={ref} className="fade-in-up">{children}</div>};
-
-/* ★ ANIMATION 1: Counter hook — counts from 0 to target when scrolled into view */
-const useCountUp = (target, duration = 5000) => {
-  const [count, setCount] = useState(target);
-  const ref = useRef(null);
-  const started = useRef(false);
-
-  // The built HTML holds the real number; the browser resets it to 0 before counting up.
-  useEffect(() => {
-    setCount(0);
-    const el = ref.current; if (!el) return;
-    const obs = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !started.current) {
-        started.current = true;
-        const startTime = performance.now();
-        const animate = (now) => {
-          const progress = Math.min((now - startTime) / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
-          setCount(Math.floor(eased * target));
-          if (progress < 1) requestAnimationFrame(animate);
-        };
-        requestAnimationFrame(animate);
-      }
-    }, { threshold: .3 });
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [target, duration]);
-
-  return { ref, count };
-};
-
-/* ★ ANIMATION 3: Value prop icon parallax */
-const useIconParallax = () => {
-  const ref = useRef(null);
-  const [y, setY] = useState(0);
-  useEffect(() => {
-    const h = () => {
-      if (!ref.current) return;
-      const rect = ref.current.getBoundingClientRect();
-      const center = rect.top + rect.height / 2;
-      const viewCenter = window.innerHeight / 2;
-      const offset = (center - viewCenter) * 0.08;
-      setY(-offset);
-    };
-    window.addEventListener("scroll", h, { passive: true });
-    return () => window.removeEventListener("scroll", h);
-  }, []);
-  return { ref, y };
-};
-
-const useParallax = () => {
-  const ref = useRef(null);
-  const [offset, setOffset] = useState(0);
-  useEffect(() => {
-    const h = () => {
-      if (!ref.current) return;
-      const rect = ref.current.getBoundingClientRect();
-      const progress = Math.max(0, Math.min(1, -rect.top / (rect.height + window.innerHeight)));
-      setOffset(progress * 200);
-    };
-    window.addEventListener("scroll", h, { passive: true });
-    return () => window.removeEventListener("scroll", h);
-  }, []);
-  return { ref, offset };
-};
-
-
-/* ═══ STAT COUNTER COMPONENT ═══ */
-const AnimatedStat = ({ target, suffix = "+", label }) => {
-  const { ref, count } = useCountUp(target);
+export default function App({ onQuizOpen }) {
   return (
-    <div ref={ref} className="stat-box" style={{
-      background:"rgba(0,0,0,.60)",backdropFilter:"blur(24px)",WebkitBackdropFilter:"blur(24px)",
-      border:"2px solid rgba(255,255,255,.45)",borderRadius:18,padding:"20px 28px",
-      textAlign:"center",minWidth:180,boxShadow:"0 8px 32px rgba(0,0,0,.3)",
-    }}>
-      <div className="stat-num" style={{fontFamily:fontSerif,fontSize:38,fontWeight:700,color:"#fff",textShadow:"0 2px 12px rgba(0,0,0,1)",lineHeight:1.1}}>
-        {count}{suffix}
+    <main>
+      <div className="hero" id="top">
+        <Clip name="hero-wide" phone="hero-phone" poster="hero-video" />
+        <div className="txt">
+          <h1><span className="eyebrow">Window &amp; Solar Panel Cleaning in the Coachella Valley</span>{" "}Coachella Valley Homeowners — Never worry about cleanings again</h1>
+          <p>We believe Exterior Cleanings should bring you peace of mind. We bring a new standard of service that's as reliable as the Desert Sun.</p>
+          <div className="acts"><button type="button" className="btn main" onClick={onQuizOpen}>Get a Quick and Easy Quote</button><CallButton /></div>
+          <Badge />
+        </div>
+        <PauseButton className="pause" />
       </div>
-      <div className="stat-lbl" style={{fontFamily:fontDisplay,fontSize:10,textTransform:"uppercase",letterSpacing:".22em",fontWeight:800,color:"#fff",marginTop:4}}>{label}</div>
-    </div>
-  );
-};
 
-/* ═══ VALUE PROP WITH ICON PARALLAX ═══ */
-const ValueProp = ({ icon, title, desc, delay }) => {
-  const { ref: iconRef, y } = useIconParallax();
-  const fadeRef = useFadeIn(delay);
-  return (
-    <div ref={fadeRef} className="fade-in-up">
-      <div style={{display:"flex",flexDirection:"column",alignItems:"center",textAlign:"center"}}>
-        <div ref={iconRef} className="val-icon" style={{
-          width:72,height:72,borderRadius:"50%",background:`${C.sage}15`,
-          display:"flex",alignItems:"center",justifyContent:"center",marginBottom:24,
-          transform:`translateY(${y}px)`,transition:"transform .1s linear",
-        }}>{icon}</div>
-        <h3 style={{fontFamily:fontSerif,fontSize:26,fontWeight:400,marginBottom:14,letterSpacing:"-.01em"}}>{title}</h3>
-        <p style={{fontFamily:fontSans,fontSize:15,fontWeight:500,color:`${C.navy}aa`,lineHeight:1.8,maxWidth:320}}>{desc}</p>
-      </div>
-    </div>
-  );
-};
-
-/* ═══ NAVBAR — smooth scroll-linked opacity ═══ */
-const Navbar = () => {
-  const [open, setOpen] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  useEffect(() => {
-    const h = () => {
-      const p = Math.min(1, window.scrollY / 120); // fully opaque by 120px
-      setScrollProgress(p);
-    };
-    window.addEventListener("scroll", h, { passive: true });
-    return () => window.removeEventListener("scroll", h);
-  }, []);
-
-  const scrolled = scrollProgress > 0.1;
-  const lnk = {fontFamily:fontDisplay,fontSize:11,letterSpacing:".18em",textTransform:"uppercase",color:C.navy,textDecoration:"none",transition:"color .3s"};
-
-  return (
-    <nav style={{
-      position:"fixed",top:0,left:0,right:0,zIndex:50,
-      transition:"border-bottom .4s",
-      background:`rgba(244,241,234,${scrollProgress * 0.93})`,
-      backdropFilter:`blur(${scrollProgress * 20}px)`,
-      WebkitBackdropFilter:`blur(${scrollProgress * 20}px)`,
-      borderBottom:scrolled?`1px solid ${C.navy}11`:"1px solid transparent",
-    }}>
-      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",maxWidth:1400,margin:"0 auto",padding:"0 20px 0 4px"}}>
-        <a href="#" style={{lineHeight:0,marginLeft:0}}>
-          <img src={IMG.logo} alt="Peace Solar & Window Cleaning" referrerPolicy="no-referrer" className="nav-logo"
-            style={{height:80 - scrollProgress * 20,width:"auto",transition:"height .15s linear",display:"block"}}/>
-        </a>
-        <div className="desk-only" style={{display:"flex",alignItems:"center",gap:36}}>
-          {[["services","Services"],["plans","Plans"],["story","Our Story"]].map(([id,label])=>(
-            <a key={id} href={`#${id}`} style={lnk} onMouseEnter={e=>e.target.style.color=C.sage} onMouseLeave={e=>e.target.style.color=C.navy}>{label}</a>
-          ))}
-          <a href="tel:7602995187" onClick={trackPhoneClick} style={{
-            display:"inline-flex",alignItems:"center",gap:8,background:C.navy,color:C.cream,padding:"10px 22px",borderRadius:999,
-            fontFamily:fontDisplay,fontSize:11,letterSpacing:".15em",textTransform:"uppercase",textDecoration:"none",transition:"all .3s",
-          }} onMouseEnter={e=>{e.currentTarget.style.background=C.sage;e.currentTarget.style.color=C.navy}}
-             onMouseLeave={e=>{e.currentTarget.style.background=C.navy;e.currentTarget.style.color=C.cream}}>
-            <Phone size={13}/> Call Now
-          </a>
-        </div>
-        <button className="mob-only" onClick={()=>setOpen(!open)} style={{background:"none",border:"none",cursor:"pointer",color:C.navy,padding:8,display:"flex"}}>
-          {open?<XIcon size={24}/>:<Menu size={24}/>}
-        </button>
-      </div>
-      {open&&(
-        <div className="mob-only" style={{background:C.cream,borderBottom:`1px solid ${C.navy}15`,padding:"24px 28px",display:"flex",flexDirection:"column",gap:20}}>
-          {[["#services","Services"],["#plans","Plans"],["#story","Our Story"]].map(([h,l])=>(
-            <a key={l} href={h} onClick={()=>setOpen(false)} style={{fontFamily:fontDisplay,fontSize:13,letterSpacing:".12em",textTransform:"uppercase",color:C.navy,textDecoration:"none"}}>{l}</a>
-          ))}
-          <a href="tel:7602995187" onClick={()=>{trackPhoneClick();setOpen(false)}} style={{fontFamily:fontDisplay,fontSize:13,fontWeight:700,color:C.sage,textDecoration:"none",display:"flex",alignItems:"center",gap:8}}>
-            <Phone size={14}/> Call Now
-          </a>
-        </div>
-      )}
-    </nav>
-  );
-};
-
-/* ═══ SERVICE CARD — Ken Burns continuous zoom ═══ */
-const SERVICE_SLUGS = { "Window Cleaning": "window-cleaning", "Solar Cleaning": "solar-panel-cleaning", "Bird Proofing": "bird-proofing", "Holiday Lighting": "holiday-lighting" };
-const ServiceCard = ({service,index}) => {
-  const ref = useFadeIn(index*.12);
-  const slug = SERVICE_SLUGS[service.title] || "";
-  return (
-    <Link to={`/services/${slug}`} ref={ref} className="fade-in-up svc-card" style={{position:"relative",height:420,borderRadius:24,overflow:"hidden",cursor:"pointer",textDecoration:"none",display:"block"}}>
-      <img src={service.img} alt={`${service.title} services in Coachella Valley`} referrerPolicy="no-referrer" style={{width:"100%",height:"100%",objectFit:"cover"}}/>
-      <div style={{position:"absolute",inset:0,background:"linear-gradient(to top, rgba(61,75,101,.85) 0%, transparent 55%)"}}/>
-      <div style={{position:"absolute",bottom:28,left:28,right:28,color:C.cream}}>
-        <div style={{opacity:.7,marginBottom:8}}>{service.icon}</div>
-        <h4 style={{fontFamily:fontSerif,fontSize:22,fontWeight:400}}>{service.title}</h4>
-        <p style={{fontFamily:fontSans,fontSize:14,fontWeight:500,lineHeight:1.5,opacity:.9,marginTop:8}}>{service.text}</p>
-      </div>
-    </Link>
-  );
-};
-
-/* ═══ PRICING CARD — staggered reveal ═══ */
-const PricingCard = ({plan,index}) => {
-  const ref = useFadeIn(index * 0.18, "price-card");
-  useEffect(()=>{
-    const el = ref.current; if(!el) return;
-    el.style.transitionDelay=`${index*0.18}s`;
-    const obs = new IntersectionObserver(([e])=>{if(e.isIntersecting){el.classList.add("visible");obs.unobserve(el)}},{threshold:.15});
-    obs.observe(el);
-    return()=>obs.disconnect();
-  },[index]);
-
-  return (
-    <div ref={ref} className="price-card" style={{
-      background:C.cream,color:C.navy,borderRadius:28,padding:36,position:"relative",
-      border:plan.hl?`5px solid ${plan.borderColor}`:`2px solid ${plan.borderColor}`,
-      display:"flex",flexDirection:"column",height:"100%",
-      boxShadow:plan.hl?`0 16px 48px rgba(138,157,137,.35)`:"0 8px 32px rgba(0,0,0,.15)",
-    }}>
-      {plan.hl&&<div style={{position:"absolute",top:-14,left:"50%",transform:"translateX(-50%)",background:C.sage,color:C.navy,fontFamily:fontDisplay,fontSize:10,fontWeight:700,letterSpacing:".18em",textTransform:"uppercase",padding:"6px 20px",borderRadius:999,whiteSpace:"nowrap"}}>Most Popular</div>}
-      <h3 style={{fontFamily:fontSerif,fontSize:24,fontWeight:400,marginBottom:32,color:C.navy}}>{plan.name}</h3>
-      <ul style={{listStyle:"none",display:"flex",flexDirection:"column",gap:18,flexGrow:1}}>
-        {plan.features.map(f=>(
-          <li key={f.t} style={{display:"flex",alignItems:"center",gap:14,opacity:f.on?1:.4,fontFamily:fontSans,fontSize:15,color:C.navy}}>
-            {f.on?<Check size={16} color={C.sage}/>:<X size={16} color="#c97070"/>}{f.t}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-};
-
-/* ═══════════════════════════════════════
-   MAIN APP
-   ═══════════════════════════════════════ */
-export default function App() {
-  const { reviews, rating, totalReviews } = useGoogleReviews();
-  const [heroDrift, setHeroDrift] = useState(0);
-  const [quizOpen, setQuizOpen] = useState(false);
-
-  useEffect(() => {
-    const h = () => {
-      const drift = Math.min(window.scrollY * 0.12, 50); // moves at 12% scroll speed, caps at 50px
-      setHeroDrift(drift);
-    };
-    window.addEventListener("scroll", h, { passive: true });
-    return () => window.removeEventListener("scroll", h);
-  }, []);
-
-  const services = [
-    {title:"Window Cleaning",icon:<Wind size={22}/>,img:IMG.window,text:"Clean glass inside and out, with frames, sills and screens."},
-    {title:"Solar Cleaning",icon:<Sun size={22}/>,img:IMG.solar,text:"Dust and droppings washed off with purified water and soft brushes."},
-    {title:"Bird Proofing",icon:<ShieldCheck size={22}/>,img:IMG.bird,text:"Pigeon nests cleared and the gap under your panels sealed with mesh."},
-    {title:"Holiday Lighting",icon:<Snowflake size={22}/>,img:IMG.christmas,text:"Christmas lights provided, installed, taken down and stored."},
-  ];
-  const plans = [
-    {name:"One-Time Cleaning",features:[{t:"Full Price",on:false},{t:"Auto-Scheduled",on:false},{t:"Unlimited Rain-Insurance",on:false}],hl:false,borderColor:"#000000"},
-    {name:"Bi-Annual Basic Package",features:[{t:"10% OFF Each Clean",on:true},{t:"Scheduled 2x a year",on:true},{t:"Unlimited Rain-Insurance",on:false}],hl:false,borderColor:"#000000"},
-    {name:"Quarterly Pro Package",features:[{t:"20% OFF Each Clean",on:true},{t:"Scheduled 4x a year",on:true},{t:"Unlimited Rain-Insurance",on:true}],hl:true,borderColor:C.sage},
-  ];
-
-  // Split reviews between rows — each person only appears in one row
-  const halfReviews = Math.ceil(reviews.length / 2);
-  const reviewsRow1 = reviews.slice(0, halfReviews);
-  const reviewsRow2 = reviews.slice(halfReviews);
-
-  return (
-    <div style={{minHeight:"100vh",overflowX:"hidden",background:C.cream,color:C.navy,fontFamily:fontSans}}>
-      <GlobalStyles/><Grain/><Navbar/>
-
-      {/* ═══ 1 · HERO TEXT ═══ */}
-      <section className="sec-hero-text" style={{paddingTop:110,paddingBottom:8,textAlign:"center",position:"relative",zIndex:2}}>
-        <div className="hero-anim" style={{maxWidth:920,margin:"0 auto",padding:"0 24px"}}>
-          <h1 className="hero-h1" style={{fontFamily:fontSerif,fontWeight:300,lineHeight:1.0,letterSpacing:"-.02em",marginBottom:28}}>
-            <span className="hero-anim-d1" style={{fontFamily:fontDisplay,fontWeight:700,lineHeight:"normal",letterSpacing:".25em",textTransform:"uppercase",fontSize:14,color:C.sage,display:"block",marginBottom:20}}>
-              Window &amp; Solar Panel Cleaning in the Coachella Valley
-            </span>{" "}
-            Coachella Valley Homeowners — <span style={{fontStyle:"italic",color:C.sage,fontWeight:600}}>Never</span> worry about cleanings again
-          </h1>
-          <p className="hero-sub" style={{fontFamily:fontSans,fontWeight:500,color:`${C.navy}bb`,maxWidth:620,margin:"0 auto",lineHeight:1.8,marginBottom:40}}>
-            We believe Exterior Cleanings should bring you peace of mind. We bring a new standard of service that's as reliable as the Desert Sun.
-          </p>
-        </div>
-        <div className="hero-anim-d2" style={{display:"flex",justifyContent:"center",padding:"0 24px",marginBottom:32}}>
-          <button onClick={()=>setQuizOpen(true)} className="cta-main" style={{
-            display:"inline-flex",alignItems:"center",justifyContent:"center",gap:16,
-            width:"100%",maxWidth:680,background:C.sage,color:C.navy,
-            padding:"22px 48px",borderRadius:999,
-            fontFamily:fontDisplay,fontWeight:700,fontSize:18,
-            letterSpacing:".12em",textTransform:"uppercase",
-            border:`2px solid ${C.sage}40`,boxShadow:`0 20px 50px ${C.sage}55`,
-            transition:"all .4s cubic-bezier(.22,1,.36,1)",cursor:"pointer",
-          }}
-            onMouseEnter={e=>{e.currentTarget.style.background=C.cream;e.currentTarget.style.boxShadow=`0 30px 70px ${C.sage}66`;e.currentTarget.style.transform="translateY(-2px)"}}
-            onMouseLeave={e=>{e.currentTarget.style.background=C.sage;e.currentTarget.style.boxShadow=`0 20px 50px ${C.sage}55`;e.currentTarget.style.transform="translateY(0)"}}>
-            Get a Quick and Easy Quote <ArrowRight size={22}/>
-          </button>
-        </div>
-        {/* Trust Badge */}
-        <div style={{display:"flex",justifyContent:"center",marginBottom:16}}>
-          <div style={{display:"flex",alignItems:"center",gap:8,background:C.cream,border:`1px solid ${C.navy}15`,borderRadius:999,padding:"8px 18px"}}>
-            <GoogleG size={16}/>
-            <div style={{display:"flex",gap:2}}>{[...Array(5)].map((_,i)=><Star key={i} size={13} fill="#FBBC05" color="#FBBC05"/>)}</div>
-            <span style={{fontFamily:fontDisplay,fontSize:12,fontWeight:700,color:C.navy,letterSpacing:".03em"}}>{STATS.reviews}+ Five-Star Reviews</span>
-          </div>
-        </div>
+      <section className="svc" id="services">
+        <header><h2>Our Services</h2><div><p>From the desert sun to the winter lights, we keep your home shining year-round.</p><div className="kinds"><span>Residential</span><span>Commercial</span></div></div></header>
+        <Wall items={SERVICES} as="h4" />
       </section>
 
-      {/* ═══ 2 · HERO IMAGE — STICKY, content scrolls over it ═══ */}
-      <div style={{position:"relative",zIndex:1}}>
-        <div className="hero-img-wrap" style={{
-          position:"sticky",top:0,zIndex:1,
-          width:"100%",overflow:"hidden",
-          borderRadius:0,
-        }}>
-          <img src={IMG.hero} alt="Professional solar panel and window cleaning team in Coachella Valley, California" referrerPolicy="no-referrer" className="hero-photo"
-            style={{width:"100%",height:"100%",objectFit:"cover",objectPosition:"center 85%",display:"block",
-              transform:`translateY(${heroDrift}px) scale(${1 + heroDrift * 0.001})`,transition:"transform .1s linear"}}/>
-          
-          {/* Desktop overlay — hidden on mobile */}
-          <div className="hero-bottom desk-only" style={{
-            position:"absolute",bottom:0,left:0,right:0,padding:"80px 32px 32px",
-            background:"linear-gradient(to top, rgba(0,0,0,.88) 0%, rgba(0,0,0,.55) 40%, rgba(0,0,0,.15) 70%, transparent 100%)",
-            display:"flex",justifyContent:"space-between",alignItems:"flex-end",flexWrap:"wrap",gap:20,
-          }}>
-            <div style={{maxWidth:500,background:"rgba(0,0,0,.3)",backdropFilter:"blur(8px)",WebkitBackdropFilter:"blur(8px)",borderRadius:16,padding:"20px 24px"}}>
-              <h2 className="hero-btm-h2" style={{
-                fontFamily:fontSerif,fontWeight:400,color:"#fff",marginBottom:8,
-                letterSpacing:"-.02em",
-              }}>Join the Peace Family</h2>
-              <p style={{fontFamily:fontSans,fontSize:16,color:"#fff",opacity:.95,lineHeight:1.6,fontWeight:500}}>
-                Over {STATS.families} families in the Coachella Valley trust PEACE for their window and solar cleaning needs.
-              </p>
-            </div>
-            <div className="stats-row" style={{display:"flex",gap:14}}>
-              <AnimatedStat target={STATS.families} suffix="+" label="Families Served"/>
-              <AnimatedStat target={STATS.reviews} suffix="+" label="5-Star Reviews"/>
-            </div>
-          </div>
+      <section className="crew">
+        <img src={IMG.hero} width="1400" height="1050" alt="Professional solar panel and window cleaning team in Coachella Valley, California" loading="lazy" />
+        <Join className="wide-only" /><Join className="phone-only" />
+      </section>
+      <section className="vals">
+        {VALUES.map(v => <div key={v.t}><svg viewBox="0 0 24 24" aria-hidden="true">{v.paths.map(d => <path key={d} pathLength="1" d={d} />)}</svg><h3>{v.t}</h3><p>{v.d}</p></div>)}
+      </section>
 
-          {/* Mobile: light gradient just for a soft bottom edge */}
-          <div className="mob-only" style={{
-            position:"absolute",bottom:0,left:0,right:0,height:80,
-            background:"linear-gradient(to top, rgba(0,0,0,.25) 0%, transparent 100%)",
-          }}/>
+      <Plans onQuizOpen={onQuizOpen} />
+      <ServiceAreas />
+      <HomeReviews />
+
+      <section className="story" id="story">
+        <img src={IMG.story} width="1050" height="1400" alt="Peace Solar & Window Cleaning founders Jack and Ben in the Coachella Valley" loading="lazy" />
+        <div><h2>Our Story</h2>
+          <p>Fueled by a lifelong friendship, Founders Jack and Ben started Peace after seeing homeowners trapped in solar contracts that required cleanings without providing a solution.</p>
+          <p>Today, we go beyond just solar. Our mission is to reinvent your home and remove the stress of upkeep through a NEW standard of service that is as reliable as the Desert Sun.</p>
         </div>
-
-        {/* Mobile content below the image — hidden on desktop */}
-        <div className="mob-only" style={{
-          background:C.sage,padding:"28px 24px",textAlign:"center",
-          display:"flex",flexDirection:"column",alignItems:"center",gap:16,
-        }}>
-          <h2 style={{fontFamily:fontSerif,fontWeight:400,color:C.navy,fontSize:28,letterSpacing:"-.02em"}}>
-            Join the Peace Family
-          </h2>
-          <p style={{fontFamily:fontSans,fontSize:16,color:C.navy,fontWeight:500,opacity:.9,lineHeight:1.6,maxWidth:400}}>
-            Over {STATS.families} families in the Coachella Valley trust PEACE for their window and solar cleaning needs.
-          </p>
-          <div style={{display:"flex",gap:14,marginTop:8,width:"100%",justifyContent:"center"}}>
-            <AnimatedStat target={STATS.families} suffix="+" label="Families Served"/>
-            <AnimatedStat target={STATS.reviews} suffix="+" label="5-Star Reviews"/>
-          </div>
-        </div>
-
-        {/* ═══ CONTENT THAT SCROLLS OVER THE HERO ═══ */}
-        <div style={{position:"relative",zIndex:2}}>
-
-          {/* ═══ 3 · VALUES — icon parallax ═══ */}
-          <section style={{padding:"80px 24px",background:C.offwhite,borderRadius:"28px 28px 0 0",marginTop:-20}}>
-            <div style={{maxWidth:1200,margin:"0 auto"}}>
-              <div className="vals-grid">
-                {[
-                  {t:"Trustworthy",d:"We are stable and honest, and this is our foundation. No hidden fees, just clear results.",icon:<ShieldCheck color={C.sage} size={34}/>},
-                  {t:"Ambitious",d:"We are developing, and you will notice it every time you contact us. Constantly improving our craft.",icon:<Users color={C.sage} size={34}/>},
-                  {t:"Attentive",d:"Our standard is to always keep excellent quality. We sweat the small stuff so you don't have to.",icon:<Heart color={C.sage} size={34}/>},
-                ].map((v,i)=>(
-                  <ValueProp key={i} icon={v.icon} title={v.t} desc={v.d} delay={i*.15}/>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          {/* ═══ 4 · PACKAGES — staggered card reveals ═══ */}
-          <section id="plans" style={{padding:"100px 24px",background:C.navy,color:C.cream}}>
-            <div style={{maxWidth:1200,margin:"0 auto"}}>
-              <FadeIn>
-                <div style={{textAlign:"center",marginBottom:64}}>
-                  <h2 style={{fontFamily:fontSerif,fontSize:"clamp(32px,5vw,52px)",fontWeight:400,marginBottom:16,letterSpacing:"-.02em"}}>Save BIG with Packages</h2>
-                  <p style={{fontFamily:fontSans,opacity:.85,fontSize:18,fontWeight:500}}>Never worry about keeping up on cleanings again.</p>
-                </div>
-              </FadeIn>
-              <div className="price-grid" style={{marginBottom:56}}>
-                {plans.map((plan,i)=><PricingCard key={i} plan={plan} index={i}/>)}
-              </div>
-              <div style={{textAlign:"center"}}>
-                <button onClick={()=>setQuizOpen(true)} style={{
-                  display:"inline-flex",alignItems:"center",justifyContent:"center",gap:16,
-                  width:"100%",maxWidth:640,padding:"28px 48px",borderRadius:999,
-                  background:C.sage,color:C.navy,fontFamily:fontDisplay,fontSize:20,fontWeight:700,
-                  letterSpacing:".08em",textTransform:"uppercase",cursor:"pointer",
-                  boxShadow:`0 30px 60px ${C.sage}44`,borderBottom:`4px solid ${C.navy}15`,border:"none",transition:"all .4s",
-                }}
-                  onMouseEnter={e=>{e.currentTarget.style.background=C.cream;e.currentTarget.style.transform="translateY(-2px)"}}
-                  onMouseLeave={e=>{e.currentTarget.style.background=C.sage;e.currentTarget.style.transform="translateY(0)"}}>
-                  Get a Quick and Easy Quote <ArrowRight size={24}/>
-                </button>
-              </div>
-            </div>
-          </section>
-
-          {/* ═══ 5 · SERVICES — Ken Burns zoom ═══ */}
-          <section id="services" style={{padding:"100px 24px",background:C.cream}}>
-            <div style={{maxWidth:1200,margin:"0 auto"}}>
-              <FadeIn>
-                <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-end",marginBottom:56,flexWrap:"wrap",gap:24}}>
-                  <div style={{maxWidth:520}}>
-                    <h2 style={{fontFamily:fontSerif,fontSize:"clamp(32px,5vw,52px)",fontWeight:400,marginBottom:16,letterSpacing:"-.02em"}}>Our Services</h2>
-                    <p style={{fontFamily:fontSans,color:`${C.navy}aa`,fontSize:16,fontWeight:500,lineHeight:1.7}}>From the desert sun to the winter lights, we keep your home shining year-round.</p>
-                  </div>
-                  <div style={{display:"flex",gap:10}}>
-                    {["Residential","Commercial"].map(tag=>(
-                      <span key={tag} style={{padding:"6px 18px",borderRadius:999,border:`1px solid ${C.navy}18`,fontFamily:fontDisplay,fontSize:11,letterSpacing:".15em",textTransform:"uppercase"}}>{tag}</span>
-                    ))}
-                  </div>
-                </div>
-              </FadeIn>
-              <div className="svc-grid">
-                {services.map((s,i)=><ServiceCard key={i} service={s} index={i}/>)}
-              </div>
-            </div>
-          </section>
-
-          {/* ═══ 6 · GOOGLE REVIEWS — hover lift + marquee pause ═══ */}
-          <section style={{padding:"80px 0",overflow:"hidden",background:C.cream}}>
-            <FadeIn>
-              <div style={{textAlign:"center",marginBottom:48,padding:"0 24px"}}>
-                <div style={{display:"flex",justifyContent:"center",alignItems:"center",gap:10,marginBottom:16}}>
-                  <GoogleG size={28}/>
-                  <h2 style={{fontFamily:fontSerif,fontSize:"clamp(28px,4vw,44px)",fontWeight:400,letterSpacing:"-.02em",margin:0}}>Google Reviews</h2>
-                </div>
-                <div style={{display:"flex",justifyContent:"center",alignItems:"center",gap:10}}>
-                  <div style={{display:"flex",gap:2}}>{[...Array(5)].map((_,i)=><Star key={i} size={16} fill="#FBBC05" color="#FBBC05"/>)}</div>
-                  <span style={{fontFamily:fontDisplay,fontSize:13,fontWeight:700}}>5.0 — Rated by {STATS.reviews}+ families</span>
-                </div>
-                <p style={{fontFamily:fontSans,fontSize:15,fontWeight:500,color:`${C.navy}99`,marginTop:8}}>Real reviews from real homeowners across the Coachella Valley</p>
-              </div>
-            </FadeIn>
-            <ReviewMarquee reviews={reviewsRow1}/>
-            <ReviewMarquee reviews={reviewsRow2} reverse/>
-          </section>
-
-          {/* ═══ 7 · OUR STORY ═══ */}
-          <section id="story" style={{padding:"100px 24px",background:C.offwhite}}>
-            <div className="story-grid" style={{maxWidth:1200,margin:"0 auto"}}>
-              <FadeIn>
-                <div style={{borderRadius:28,overflow:"hidden",aspectRatio:"4/5"}}>
-                  <img src={IMG.story} alt="Peace Solar & Window Cleaning founders Jack and Ben in the Coachella Valley" referrerPolicy="no-referrer" style={{width:"100%",height:"100%",objectFit:"cover"}}/>
-                </div>
-              </FadeIn>
-              <FadeIn delay={.2}>
-                <div style={{display:"flex",flexDirection:"column",justifyContent:"center"}}>
-                  <h2 style={{fontFamily:fontSerif,fontSize:"clamp(32px,5vw,52px)",fontWeight:400,marginBottom:32,letterSpacing:"-.02em"}}>Our Story</h2>
-                  <p style={{fontFamily:fontSans,fontSize:18,color:`${C.navy}aa`,lineHeight:1.9,marginBottom:24,fontWeight:500}}>
-                    Fueled by a lifelong friendship, Founders Jack and Ben started Peace after seeing homeowners trapped in solar contracts that required cleanings without providing a solution.
-                  </p>
-                  <p style={{fontFamily:fontSans,fontSize:18,color:`${C.navy}aa`,lineHeight:1.9,fontWeight:500}}>
-                    Today, we go beyond just solar. Our mission is to reinvent your home and remove the stress of upkeep through a NEW standard of service that is as reliable as the Desert Sun.
-                  </p>
-                </div>
-              </FadeIn>
-            </div>
-          </section>
-
-          {/* ═══ FOOTER ═══ */}
-          <footer style={{padding:"64px 24px 48px",borderTop:`1px solid ${C.navy}12`,background:C.cream}}>
-            <div style={{maxWidth:1200,margin:"0 auto"}}>
-              <div className="footer-grid" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit, minmax(200px, 1fr))",gap:40,marginBottom:48}}>
-                <div>
-                  <h4 style={{fontFamily:fontDisplay,fontSize:11,letterSpacing:".18em",textTransform:"uppercase",marginBottom:16,fontWeight:700}}>Services</h4>
-                  {[["window-cleaning","Window Cleaning"],["solar-panel-cleaning","Solar Panel Cleaning"],["bird-proofing","Bird Proofing"],["holiday-lighting","Holiday Lighting"]].map(([slug,name])=>(
-                    <Link key={slug} to={`/services/${slug}`} style={{display:"block",fontFamily:fontSans,fontSize:14,color:`${C.navy}88`,textDecoration:"none",marginBottom:10,fontWeight:500}}>{name}</Link>
-                  ))}
-                </div>
-                <div>
-                  <h4 style={{fontFamily:fontDisplay,fontSize:11,letterSpacing:".18em",textTransform:"uppercase",marginBottom:16,fontWeight:700}}>Areas We Serve</h4>
-                  {[["palm-desert","Palm Desert"],["la-quinta","La Quinta"],["indio","Indio"],["rancho-mirage","Rancho Mirage"],["cathedral-city","Cathedral City"],["coachella","Coachella"],["indian-wells","Indian Wells"],["bermuda-dunes","Bermuda Dunes"],["palm-springs","Palm Springs"],["desert-hot-springs","Desert Hot Springs"]].map(([slug,name])=>(
-                    <Link key={slug} to={`/areas/${slug}`} style={{display:"block",fontFamily:fontSans,fontSize:14,color:`${C.navy}88`,textDecoration:"none",marginBottom:10,fontWeight:500}}>{name}</Link>
-                  ))}
-                </div>
-                <div>
-                  <h4 style={{fontFamily:fontDisplay,fontSize:11,letterSpacing:".18em",textTransform:"uppercase",marginBottom:16,fontWeight:700}}>Company</h4>
-                  <a href="#story" style={{display:"block",fontFamily:fontSans,fontSize:14,color:`${C.navy}88`,textDecoration:"none",marginBottom:10,fontWeight:500}}>About Us</a>
-                  <a href="#plans" style={{display:"block",fontFamily:fontSans,fontSize:14,color:`${C.navy}88`,textDecoration:"none",marginBottom:10,fontWeight:500}}>Pricing</a>
-                  <Link to="/privacy-policy" style={{display:"block",fontFamily:fontSans,fontSize:14,color:`${C.navy}88`,textDecoration:"none",marginBottom:10,fontWeight:500}}>Privacy Policy</Link>
-                </div>
-                <div>
-                  <h4 style={{fontFamily:fontDisplay,fontSize:11,letterSpacing:".18em",textTransform:"uppercase",marginBottom:16,fontWeight:700}}>Contact</h4>
-                  <a href="tel:7602995187" onClick={trackPhoneClick} style={{display:"flex",alignItems:"center",gap:8,fontFamily:fontSans,fontSize:14,color:C.navy,textDecoration:"none",marginBottom:10,fontWeight:600}}>
-                    <Phone size={14}/> (760) 299-5187
-                  </a>
-                  <p style={{fontFamily:fontSans,fontSize:14,color:`${C.navy}88`,fontWeight:500,lineHeight:1.6}}>{ADDRESS.street}<br/>{ADDRESS.city}</p>
-                  <p style={{fontFamily:fontSans,fontSize:14,color:`${C.navy}88`,fontWeight:500,lineHeight:1.6,marginTop:10}}>Serving the entire Coachella Valley, CA</p>
-                </div>
-              </div>
-              <FooterCityLinks/>
-              <div style={{borderTop:`1px solid ${C.navy}10`,paddingTop:24,display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:16}}>
-                <a href="#" style={{lineHeight:0}}><img src={IMG.logo} alt="Peace Logo" referrerPolicy="no-referrer" style={{height:50,width:"auto"}}/></a>
-                <span style={{fontFamily:fontDisplay,fontSize:10,letterSpacing:".2em",textTransform:"uppercase",opacity:.35}}>© 2026 Peace Solar & Window Cleaning. Coachella Valley, CA.</span>
-                <div style={{display:"flex",gap:28}}>
-                  {[["Instagram","https://www.instagram.com/peaceservices/"],["Facebook","https://www.facebook.com/p/Peace-Solar-Window-Cleaning-61577626017665/"]].map(([label,url])=>(
-                    <a key={label} href={url} target="_blank" rel="noopener noreferrer" style={{fontFamily:fontDisplay,fontSize:12,fontWeight:700,letterSpacing:".15em",textTransform:"uppercase",color:C.navy,textDecoration:"none",transition:"color .3s"}}
-                      onMouseEnter={e=>e.target.style.color=C.sage} onMouseLeave={e=>e.target.style.color=C.navy}>{label}</a>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </footer>
-
-        </div>{/* end scrolling content */}
-      </div>{/* end sticky hero wrapper */}
-
-      {/* Quiz Modal */}
-      {quizOpen && <QuizModal onClose={() => setQuizOpen(false)} />}
-    </div>
+      </section>
+    </main>
   );
 }

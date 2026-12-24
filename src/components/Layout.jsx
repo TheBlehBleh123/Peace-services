@@ -1,196 +1,164 @@
-import { useState, useEffect } from "react";
+// Menu, footer and the phone quote bar, shared by every page except the giveaway.
+// What only opens on a tap (phone menu, quote bar) is not in the built HTML, so it adds no words or links for search engines.
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { C, fontSerif, fontSans, fontDisplay, IMG, PHONE_LINK, AREAS, SERVICES, ADDRESS, trackPhoneClick } from "../data/siteData";
+import { PHONE_LINK, AREAS, SERVICES, ADDRESS, trackPhoneClick } from "../data/siteData";
 import { CITY_PAGES } from "../data/cityPages";
-import { Phone, Menu, XIcon, ChevronDown } from "lucide-react";
+import { CallButton } from "./Kit";
 
-/** Shared Navbar + Footer for all pages (not homepage, which has its own) */
-export function SiteNavbar({ onQuizOpen }) {
+const HOME_LINKS = [["#services", "Services"], ["#plans", "Plans"], ["#story", "Our Story"]];
+
+function Drop({ label, items }) {
   const [open, setOpen] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const location = useLocation();
-
-  useEffect(() => { setOpen(false); }, [location]);
-
-  useEffect(() => {
-    const h = () => setScrollProgress(Math.min(1, window.scrollY / 120));
-    window.addEventListener("scroll", h, { passive: true });
-    return () => window.removeEventListener("scroll", h);
-  }, []);
-
-  const scrolled = scrollProgress > 0.1;
-  const lnk = { fontFamily: fontDisplay, fontSize: 11, letterSpacing: ".18em", textTransform: "uppercase", color: C.navy, textDecoration: "none", transition: "color .3s" };
-
   return (
-    <nav style={{
-      position: "fixed", top: 0, left: 0, right: 0, zIndex: 50,
-      background: `rgba(244,241,234,${Math.max(scrollProgress * 0.93, 0.85)})`,
-      backdropFilter: `blur(${Math.max(scrollProgress * 20, 12)}px)`,
-      WebkitBackdropFilter: `blur(${Math.max(scrollProgress * 20, 12)}px)`,
-      borderBottom: `1px solid ${C.navy}11`,
-    }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", maxWidth: 1400, margin: "0 auto", padding: "0 16px 0 4px" }}>
-        <Link to="/" style={{ lineHeight: 0, marginLeft: 0, flexShrink: 0 }}>
-          <img src={IMG.logo} alt="Peace Solar & Window Cleaning" referrerPolicy="no-referrer"
-            style={{ height: Math.max(50, 80 - scrollProgress * 20), width: "auto", transition: "height .15s linear", display: "block" }} />
-        </Link>
-        <div className="desk-only" style={{ display: "flex", alignItems: "center", gap: 28 }}>
-          {/* Services dropdown */}
-          <div style={{ position: "relative" }} className="nav-dropdown">
-            <span style={{ ...lnk, cursor: "pointer", display: "flex", alignItems: "center", gap: 4 }}>
-              Services <ChevronDown size={10} />
-            </span>
-            <div className="nav-dropdown-menu" style={{
-              display: "none", position: "absolute", top: "100%", left: -16, background: C.cream,
-              borderRadius: 12, padding: "12px 0", boxShadow: "0 8px 32px rgba(0,0,0,.1)",
-              minWidth: 220, zIndex: 60, border: `1px solid ${C.navy}10`,
-            }}>
-              {SERVICES.map(s => (
-                <Link key={s.slug} to={`/services/${s.slug}`}
-                  style={{ display: "block", padding: "10px 20px", fontSize: 13, fontFamily: fontDisplay, color: C.navy, textDecoration: "none", letterSpacing: ".06em" }}>
-                  {s.title}
-                </Link>
-              ))}
-            </div>
-          </div>
-          {/* Areas dropdown */}
-          <div style={{ position: "relative" }} className="nav-dropdown">
-            <span style={{ ...lnk, cursor: "pointer", display: "flex", alignItems: "center", gap: 4 }}>
-              Areas <ChevronDown size={10} />
-            </span>
-            <div className="nav-dropdown-menu" style={{
-              display: "none", position: "absolute", top: "100%", left: -16, background: C.cream,
-              borderRadius: 12, padding: "12px 0", boxShadow: "0 8px 32px rgba(0,0,0,.1)",
-              minWidth: 200, zIndex: 60, border: `1px solid ${C.navy}10`,
-            }}>
-              {AREAS.map(a => (
-                <Link key={a.slug} to={`/areas/${a.slug}`}
-                  style={{ display: "block", padding: "10px 20px", fontSize: 13, fontFamily: fontDisplay, color: C.navy, textDecoration: "none", letterSpacing: ".06em" }}>
-                  {a.name}
-                </Link>
-              ))}
-            </div>
-          </div>
-          <a href={PHONE_LINK} onClick={trackPhoneClick} style={{
-            display: "inline-flex", alignItems: "center", gap: 8, background: C.navy, color: C.cream,
-            padding: "10px 22px", borderRadius: 999, fontFamily: fontDisplay, fontSize: 11,
-            letterSpacing: ".15em", textTransform: "uppercase", textDecoration: "none", transition: "all .3s",
-          }}>
-            <Phone size={13} /> Call Now
-          </a>
-        </div>
-        <button className="mob-only" onClick={() => setOpen(!open)} style={{ background: "none", border: "none", cursor: "pointer", color: C.navy, padding: 8, display: "flex", flexShrink: 0 }}>
-          {open ? <XIcon size={24} /> : <Menu size={24} />}
-        </button>
-      </div>
-      {open && (
-        <div className="mob-only" style={{ background: C.cream, borderBottom: `1px solid ${C.navy}15`, padding: "24px 28px", display: "flex", flexDirection: "column", gap: 16 }}>
-          <span style={{ fontFamily: fontDisplay, fontSize: 10, letterSpacing: ".2em", textTransform: "uppercase", color: `${C.navy}55`, fontWeight: 700 }}>Services</span>
-          {SERVICES.map(s => (
-            <Link key={s.slug} to={`/services/${s.slug}`} onClick={() => setOpen(false)}
-              style={{ fontFamily: fontDisplay, fontSize: 13, letterSpacing: ".08em", color: C.navy, textDecoration: "none", paddingLeft: 12 }}>
-              {s.title}
-            </Link>
-          ))}
-          <span style={{ fontFamily: fontDisplay, fontSize: 10, letterSpacing: ".2em", textTransform: "uppercase", color: `${C.navy}55`, fontWeight: 700, marginTop: 8 }}>Areas We Serve</span>
-          {AREAS.map(a => (
-            <Link key={a.slug} to={`/areas/${a.slug}`} onClick={() => setOpen(false)}
-              style={{ fontFamily: fontDisplay, fontSize: 13, letterSpacing: ".08em", color: C.navy, textDecoration: "none", paddingLeft: 12 }}>
-              {a.name}
-            </Link>
-          ))}
-          <a href={PHONE_LINK} onClick={() => { trackPhoneClick(); setOpen(false); }} style={{ fontFamily: fontDisplay, fontSize: 13, fontWeight: 700, color: C.sage, textDecoration: "none", display: "flex", alignItems: "center", gap: 8, marginTop: 8 }}>
-            <Phone size={14} /> Call Now
-          </a>
-        </div>
-      )}
-      <style>{`
-        .nav-dropdown:hover .nav-dropdown-menu { display: block !important; }
-        .nav-dropdown-menu a:hover { background: ${C.offwhite}; }
-      `}</style>
-    </nav>
-  );
-}
-
-// Small rows of links to the city pages. Used in this footer and in the home page's own footer.
-export function FooterCityLinks() {
-  const rows = [["window-cleaning", "Window Cleaning"], ["bird-proofing", "Bird Proofing"], ["holiday-lighting", "Christmas Lights"]];
-  return (
-    <div style={{ marginBottom: 32 }}>
-      {rows.map(([service, label]) => (
-        <p key={service} style={{ fontFamily: fontSans, fontSize: 13, fontWeight: 500, color: `${C.navy}88`, lineHeight: 2, margin: "0 0 6px" }}>
-          <strong style={{ color: C.navy, fontWeight: 600 }}>{label}:</strong>{" "}
-          {CITY_PAGES[service].cities.map((c, i) => (
-            <span key={c.slug}>
-              {i > 0 && " · "}
-              <Link to={`${CITY_PAGES[service].base}/${c.slug}`} style={{ color: "inherit", textDecoration: "none", whiteSpace: "nowrap" }}>{c.name}</Link>
-            </span>
-          ))}
-        </p>
-      ))}
+    <div className="drop" data-open={open || undefined} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}
+      onKeyDown={e => { if (e.key === "Escape") { setOpen(false); e.currentTarget.firstElementChild.focus(); } }}>
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>{label}</button>
+      <div className="list">{items.map(([to, name]) => <Link key={to} to={to} onClick={() => setOpen(false)}>{name}</Link>)}</div>
     </div>
   );
 }
 
-export function SiteFooter() {
+const serviceLinks = SERVICES.map(s => [`/services/${s.slug}`, s.title]);
+const areaLinks = AREAS.map(a => [`/areas/${a.slug}`, a.name]);
+
+export function SiteNavbar({ onQuizOpen }) {
+  const { pathname } = useLocation();
+  const home = pathname === "/";
+  const [open, setOpen] = useState(false);
+  const [solid, setSolid] = useState(false);
+  const [dock, setDock] = useState(null); // null until the script runs
+  const btn = useRef(null);
+
+  useEffect(() => { setOpen(false); }, [pathname]);
+  useEffect(() => {
+    const h = () => setSolid(window.scrollY > 40);
+    h();
+    window.addEventListener("scroll", h, { passive: true });
+    return () => window.removeEventListener("scroll", h);
+  }, []);
+  // The quote bar shows once the page's own buttons have scrolled away.
+  useEffect(() => {
+    const acts = document.querySelector(".site .hero .acts");
+    if (!acts || typeof IntersectionObserver === "undefined") { setDock(true); return; }
+    const io = new IntersectionObserver(([e]) => setDock(!e.isIntersecting));
+    io.observe(acts);
+    return () => io.disconnect();
+  }, [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const esc = e => { if (e.key === "Escape") { setOpen(false); btn.current.focus(); } };
+    const wide = window.matchMedia("(min-width:821px)");
+    const close = () => setOpen(false);
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", esc);
+    wide.addEventListener("change", close);
+    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", esc); wide.removeEventListener("change", close); };
+  }, [open]);
+
+  const shut = () => setOpen(false);
+  const logo = <img src="/images/site/logo-white.png" width="620" height="192" alt="Peace Solar & Window Cleaning" />;
   return (
-    <footer style={{ padding: "64px 24px 48px", borderTop: `1px solid ${C.navy}12`, background: C.cream }}>
-      <div style={{ maxWidth: 1200, margin: "0 auto" }}>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 40, marginBottom: 48 }}>
-          {/* Services */}
-          <div>
-            <h4 style={{ fontFamily: fontDisplay, fontSize: 11, letterSpacing: ".18em", textTransform: "uppercase", marginBottom: 16, fontWeight: 700 }}>Services</h4>
-            {SERVICES.map(s => (
-              <Link key={s.slug} to={`/services/${s.slug}`} style={{ display: "block", fontFamily: fontSans, fontSize: 14, color: `${C.navy}88`, textDecoration: "none", marginBottom: 10, fontWeight: 500 }}>
-                {s.title}
-              </Link>
-            ))}
-          </div>
-          {/* Areas */}
-          <div>
-            <h4 style={{ fontFamily: fontDisplay, fontSize: 11, letterSpacing: ".18em", textTransform: "uppercase", marginBottom: 16, fontWeight: 700 }}>Areas We Serve</h4>
-            {AREAS.map(a => (
-              <Link key={a.slug} to={`/areas/${a.slug}`} style={{ display: "block", fontFamily: fontSans, fontSize: 14, color: `${C.navy}88`, textDecoration: "none", marginBottom: 10, fontWeight: 500 }}>
-                {a.name}
-              </Link>
-            ))}
-          </div>
-          {/* Company */}
-          <div>
-            <h4 style={{ fontFamily: fontDisplay, fontSize: 11, letterSpacing: ".18em", textTransform: "uppercase", marginBottom: 16, fontWeight: 700 }}>Company</h4>
-            <Link to="/" style={{ display: "block", fontFamily: fontSans, fontSize: 14, color: `${C.navy}88`, textDecoration: "none", marginBottom: 10, fontWeight: 500 }}>Home</Link>
-            <a href="/#story" style={{ display: "block", fontFamily: fontSans, fontSize: 14, color: `${C.navy}88`, textDecoration: "none", marginBottom: 10, fontWeight: 500 }}>About Us</a>
-            <a href="/#plans" style={{ display: "block", fontFamily: fontSans, fontSize: 14, color: `${C.navy}88`, textDecoration: "none", marginBottom: 10, fontWeight: 500 }}>Pricing</a>
-            <Link to="/privacy-policy" style={{ display: "block", fontFamily: fontSans, fontSize: 14, color: `${C.navy}88`, textDecoration: "none", marginBottom: 10, fontWeight: 500 }}>Privacy Policy</Link>
-          </div>
-          {/* Contact */}
-          <div>
-            <h4 style={{ fontFamily: fontDisplay, fontSize: 11, letterSpacing: ".18em", textTransform: "uppercase", marginBottom: 16, fontWeight: 700 }}>Contact</h4>
-            <a href={PHONE_LINK} onClick={trackPhoneClick} style={{ display: "flex", alignItems: "center", gap: 8, fontFamily: fontSans, fontSize: 14, color: C.navy, textDecoration: "none", marginBottom: 10, fontWeight: 600 }}>
-              <Phone size={14} /> (760) 299-5187
-            </a>
-            <p style={{ fontFamily: fontSans, fontSize: 14, color: `${C.navy}88`, fontWeight: 500, lineHeight: 1.6 }}>
-              {ADDRESS.street}<br />{ADDRESS.city}
-            </p>
-            <p style={{ fontFamily: fontSans, fontSize: 14, color: `${C.navy}88`, fontWeight: 500, lineHeight: 1.6, marginTop: 10 }}>
-              Serving the entire Coachella Valley, CA
-            </p>
-          </div>
+    <>
+      <nav className={`nav ${solid || open ? "solid" : ""}`} aria-label="Main">
+        {home ? <a className="logo" href="#">{logo}</a> : <Link className="logo" to="/">{logo}</Link>}
+        <div>
+          {home ? HOME_LINKS.map(([h, l]) => <a key={h} href={h}>{l}</a>) : <><Drop label="Services" items={serviceLinks} /><Drop label="Areas" items={areaLinks} /></>}
+          <a className="btn line" href={PHONE_LINK} onClick={trackPhoneClick}>Call Now</a>
+          <button ref={btn} type="button" className="menu" aria-label="Menu" aria-expanded={open} aria-controls="sheet" onClick={() => setOpen(!open)}><i /><i /></button>
         </div>
-        <FooterCityLinks />
-        <div style={{ borderTop: `1px solid ${C.navy}10`, paddingTop: 24, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 16 }}>
-          <Link to="/" style={{ lineHeight: 0 }}>
-            <img src={IMG.logo} alt="Peace Logo" referrerPolicy="no-referrer" style={{ height: 50, width: "auto" }} />
-          </Link>
-          <span style={{ fontFamily: fontDisplay, fontSize: 10, letterSpacing: ".2em", textTransform: "uppercase", opacity: .35 }}>
-            &copy; 2026 Peace Solar & Window Cleaning. Coachella Valley, CA.
-          </span>
-          <div style={{ display: "flex", gap: 28 }}>
-            {[["Instagram","https://www.instagram.com/peaceservices/"],["Facebook","https://www.facebook.com/p/Peace-Solar-Window-Cleaning-61577626017665/"]].map(([label,url]) => (
-              <a key={label} href={url} target="_blank" rel="noopener noreferrer" style={{ fontFamily: fontDisplay, fontSize: 12, fontWeight: 700, letterSpacing: ".15em", textTransform: "uppercase", color: C.navy, textDecoration: "none" }}>{label}</a>
-            ))}
-          </div>
+      </nav>
+      {open && (
+        <div className={`sheet ${home ? "" : "small"}`} id="sheet">
+          {home ? <>{HOME_LINKS.slice(0, 2).map(([h, l]) => <a key={h} href={h} onClick={shut}>{l}</a>)}<a href="#areas" onClick={shut}>Areas We Serve</a><a href="#story" onClick={shut}>Our Story</a></> : <>
+            <span>Services</span>{serviceLinks.map(([to, l]) => <Link key={to} to={to} onClick={shut}>{l}</Link>)}
+            <span>Areas We Serve</span><div>{areaLinks.map(([to, l]) => <Link key={to} to={to} onClick={shut}>{l}</Link>)}</div></>}
+          <a href={PHONE_LINK} onClick={() => { trackPhoneClick(); shut(); }}>Call Now</a>
         </div>
+      )}
+      {dock !== null && (
+        <div className={`dock ${dock && !open ? "on" : ""}`}>
+          <button type="button" className="btn main" onClick={onQuizOpen}>{home ? "Get a Quick and Easy Quote" : "Get a Free Quote"}</button>
+          <CallButton className="btn call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2l4 5-2.5 3a14 14 0 0 0 6.500 6.500l3-2.500 5 4-2 4C10 22 2 14 2 4z" /></svg></CallButton>
+        </div>
+      )}
+    </>
+  );
+}
+
+const CITY_ROWS = [["window-cleaning", "Window Cleaning"], ["bird-proofing", "Bird Proofing"], ["holiday-lighting", "Christmas Lights"]];
+
+/**
+ * Home page: one card per service, with that service's city pages inside.
+ * These are the links that used to sit in the home page footer, so the page keeps exactly the same links and words.
+ */
+export function ServiceAreas() {
+  const box = useRef(null);
+  useEffect(() => { // cities fold away on phones, stay open on computers
+    const mq = window.matchMedia("(max-width:820px)");
+    const fold = () => box.current.querySelectorAll("details").forEach(d => { d.open = !mq.matches; });
+    fold();
+    mq.addEventListener("change", fold);
+    return () => mq.removeEventListener("change", fold);
+  }, []);
+  const cards = [["window-cleaning", "Window Cleaning", "window"], ["solar-panel-cleaning", "Solar Panel Cleaning", "solar"], ["bird-proofing", "Bird Proofing", "bird"], ["holiday-lighting", "Holiday Lighting", "lights"]];
+  return (
+    <section className="where" id="areas" ref={box}>
+      <h4 className="kick">Services</h4>
+      <h4 className="h">Areas We Serve</h4>
+      <div className="pls">
+        {cards.map(([slug, title, img]) => {
+          const { base, cities } = CITY_PAGES[slug];
+          const label = CITY_ROWS.find(r => r[0] === slug)?.[1];
+          return (
+            <div className="pl" key={slug}>
+              <Link className="top" to={`/services/${slug}`}><img src={`/media/${img}.jpg`} alt="" loading="lazy" /><span className="h3">{title}</span><svg className="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" /></svg></Link>
+              <details open>
+                <summary data-n={`${cities.length} cities`}>{label && <strong className="vh">{label}:</strong>}</summary>
+                <ul>{cities.map((c, i) => <li key={c.slug}>{label && i > 0 && <span className="dot" aria-hidden="true"> · </span>}<Link to={`${base}/${c.slug}`}>{c.name}</Link></li>)}</ul>
+              </details>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+export function SiteFooter() {
+  const home = useLocation().pathname === "/";
+  const col = (title, links) => <div><h4>{title}</h4>{links}</div>;
+  return (
+    <footer className={`foot ${home ? "home" : ""}`}>
+      <div className="cols">
+        {!home && col("Services", serviceLinks.map(([to, l]) => <Link key={to} to={to}>{l}</Link>))}
+        {!home && <div className="wide"><h4>Areas We Serve</h4><div>{areaLinks.map(([to, l]) => <Link key={to} to={to}>{l}</Link>)}</div></div>}
+        {col("Company", <>
+          {!home && <Link to="/">Home</Link>}
+          <a href={home ? "#story" : "/#story"}>About Us</a>
+          <a href={home ? "#plans" : "/#plans"}>Pricing</a>
+          <Link to="/privacy-policy">Privacy Policy</Link>
+        </>)}
+        {col("Contact", <>
+          <a href={PHONE_LINK} onClick={trackPhoneClick}>(760) 299-5187</a>
+          <p>{ADDRESS.street}<br />{ADDRESS.city}</p>
+          <p>Serving the entire Coachella Valley, CA</p>
+        </>)}
+      </div>
+      {!home && (
+        <div className="cities">
+          {CITY_ROWS.map(([service, label]) => (
+            <p key={service}><strong>{label}:</strong>{" "}
+              {CITY_PAGES[service].cities.map((c, i) => <span key={c.slug}>{i > 0 && <span className="dot" aria-hidden="true"> · </span>}<Link to={`${CITY_PAGES[service].base}/${c.slug}`}>{c.name}</Link></span>)}
+            </p>
+          ))}
+        </div>
+      )}
+      <div className="end">
+        {home ? <a href="#"><img src="/images/site/logo-white.png" width="620" height="192" alt="Peace Logo" loading="lazy" /></a>
+          : <Link to="/"><img src="/images/site/logo-white.png" width="620" height="192" alt="Peace Logo" loading="lazy" /></Link>}
+        <small>© 2026 Peace Solar & Window Cleaning. Coachella Valley, CA.</small>
+        <div>{[["Instagram", "https://www.instagram.com/peaceservices/"], ["Facebook", "https://www.facebook.com/p/Peace-Solar-Window-Cleaning-61577626017665/"]].map(([l, u]) => <a key={l} href={u} target="_blank" rel="noopener noreferrer">{l}</a>)}</div>
       </div>
     </footer>
   );
