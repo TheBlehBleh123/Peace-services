@@ -140,6 +140,7 @@ export function SiteFooter() {
             <Link to="/" style={{ display: "block", fontFamily: fontSans, fontSize: 14, color: `${C.navy}88`, textDecoration: "none", marginBottom: 10, fontWeight: 500 }}>Home</Link>
             <a href="/#story" style={{ display: "block", fontFamily: fontSans, fontSize: 14, color: `${C.navy}88`, textDecoration: "none", marginBottom: 10, fontWeight: 500 }}>About Us</a>
             <a href="/#plans" style={{ display: "block", fontFamily: fontSans, fontSize: 14, color: `${C.navy}88`, textDecoration: "none", marginBottom: 10, fontWeight: 500 }}>Pricing</a>
+            <Link to="/privacy-policy" style={{ display: "block", fontFamily: fontSans, fontSize: 14, color: `${C.navy}88`, textDecoration: "none", marginBottom: 10, fontWeight: 500 }}>Privacy Policy</Link>
           </div>
           {/* Contact */}
           <div>

@@ -805,7 +805,7 @@ export default function GiveawayPage() {
       <footer className="pg-footer">
         <div className="pg-wrap">
           <div className="np">No purchase necessary</div>
-          <p>No purchase necessary to enter or win. Open to California residents 18+ within Sponsor&apos;s service area. Void where prohibited. See the <a href={TERMS_URL} target="_blank" rel="noopener noreferrer">Official Rules</a> for full details, eligibility, and how the winner is selected. Peace Services.</p>
+          <p>No purchase necessary to enter or win. Open to California residents 18+ within Sponsor&apos;s service area. Void where prohibited. See the <a href={TERMS_URL} target="_blank" rel="noopener noreferrer">Official Rules</a> for full details, eligibility, and how the winner is selected. Peace Services. <a href="/privacy-policy">Privacy Policy</a></p>
         </div>
       </footer>
     </div>

@@ -19,7 +19,7 @@ const { SERVICES, AREAS, DOMAIN } = await import(pathToFileURL(path.join(root, "
 
 const { WINDOW_CITIES } = await import(pathToFileURL(path.join(root, "src", "data", "windowCities.js")).href);
 
-const routes = ["/", "/holiday-giveaway", ...SERVICES.map(s => `/services/${s.slug}`), ...AREAS.map(a => `/areas/${a.slug}`),
+const routes = ["/", "/holiday-giveaway", "/privacy-policy", ...SERVICES.map(s => `/services/${s.slug}`), ...AREAS.map(a => `/areas/${a.slug}`),
   ...AREAS.filter(a => WINDOW_CITIES[a.slug]).map(a => `/window-cleaning/${a.slug}`)];
 
 const attr = v => String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

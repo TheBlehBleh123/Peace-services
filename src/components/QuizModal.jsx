@@ -63,6 +63,7 @@ export default function QuizModal({ onClose }) {
   const [windowType, setWindowType] = useState('');
   const [timeline, setTimeline] = useState('');
   const [form, setForm] = useState({ first: '', last: '', email: '', phone: '' });
+  const [newsletter, setNewsletter] = useState(false); // starts unchecked on purpose: people choose to join
 
   const toggleSvc = (val) => {
     setServices(prev => prev.includes(val) ? prev.filter(s => s !== val) : [...prev, val]);
@@ -98,6 +99,7 @@ export default function QuizModal({ onClose }) {
       window_type: windowType || 'N/A',
       timeline: timeline,
       source: window.location.pathname,
+      newsletter_opt_in: newsletter ? 'yes' : 'no',
     };
     console.log('Quiz submitted:', data);
 
@@ -244,12 +246,17 @@ export default function QuizModal({ onClose }) {
                   <input className="quiz-input" type="tel" placeholder="(760) 555-1234" value={form.phone} onChange={handlePhoneChange} maxLength={14} />
                   {form.phone && phoneDigits.length < 10 && phoneDigits.length > 0 && <span style={{fontSize:12,color:`${C.navy}66`,marginTop:4,display:'block'}}>{10 - phoneDigits.length} digits remaining</span>}
                 </div>
+                <label style={{ display: 'flex', gap: 12, alignItems: 'flex-start', cursor: 'pointer', fontSize: 15, lineHeight: 1.5, color: C.navy }}>
+                  <input type="checkbox" name="newsletter_opt_in" checked={newsletter} onChange={e => setNewsletter(e.target.checked)}
+                    style={{ width: 22, height: 22, flex: '0 0 auto', margin: '1px 0 0', accentColor: C.navy, cursor: 'pointer' }} />
+                  <span>Yes, email me home care tips and offers from Peace, about every two weeks. I can unsubscribe anytime. (Optional)</span>
+                </label>
               </div>
               <button className="quiz-next submit" disabled={!formValid} onClick={handleSubmit}>
                 Get My Quote <ArrowRight size={18} />
               </button>
-              <p style={{ fontSize: 11, color: `${C.navy}55`, textAlign: 'center', marginTop: 16, lineHeight: 1.5 }}>
-                By submitting, you agree to receive communications from Peace Solar & Window Cleaning.
+              <p style={{ fontSize: 13, color: `${C.navy}cc`, textAlign: 'center', marginTop: 16, lineHeight: 1.55 }}>
+                By tapping Get My Quote, you agree that Peace Solar & Window Cleaning may call, text and email you about your quote and service. Message frequency varies. Message and data rates may apply. Reply STOP to stop or HELP for help. See our <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" style={{ color: C.navy, fontWeight: 600 }}>Privacy Policy</a>.
               </p>
             </div>
           )}
