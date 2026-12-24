@@ -5,6 +5,8 @@ import App from './App.jsx'
 import ServicePage from './pages/ServicePage.jsx'
 import AreaPage from './pages/AreaPage.jsx'
 import WindowCityPage from './pages/WindowCityPage.jsx'
+import BirdCityPage from './pages/BirdCityPage.jsx'
+import ChristmasCityPage from './pages/ChristmasCityPage.jsx'
 import PrivacyPage from './pages/PrivacyPage.jsx'
 import GiveawayPage from './pages/GiveawayPage.jsx'
 import { SiteNavbar, SiteFooter } from './components/Layout.jsx'
@@ -35,6 +37,8 @@ export default function Root() {
         <Route path="/services/:slug" element={<ServicePage onQuizOpen={() => setQuizOpen(true)} />} />
         <Route path="/areas/:slug" element={<AreaPage onQuizOpen={() => setQuizOpen(true)} />} />
         <Route path="/window-cleaning/:slug" element={<WindowCityPage onQuizOpen={() => setQuizOpen(true)} />} />
+        <Route path="/bird-proofing/:slug" element={<BirdCityPage onQuizOpen={() => setQuizOpen(true)} />} />
+        <Route path="/christmas-light-installation/:slug" element={<ChristmasCityPage onQuizOpen={() => setQuizOpen(true)} />} />
         <Route path="/privacy-policy" element={<PrivacyPage />} />
         {/* Service+city combo redirects */}
         <Route path="/solar-cleaning/california/*" element={<Navigate to="/services/solar-panel-cleaning" replace />} />

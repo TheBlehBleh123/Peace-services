@@ -15,12 +15,17 @@ const template = fill(fs.readFileSync(path.join(dist, "index.html"), "utf8"));
 const llms = path.join(dist, "llms.txt");
 fs.writeFileSync(llms, fill(fs.readFileSync(llms, "utf8")));
 const { render } = await import(pathToFileURL(path.join(root, "dist-server", "entry-server.js")).href);
-const { SERVICES, AREAS, DOMAIN } = await import(pathToFileURL(path.join(root, "src", "data", "siteData.js")).href);
+const { SERVICES, DOMAIN } = await import(pathToFileURL(path.join(root, "src", "data", "siteData.js")).href);
 
-const { WINDOW_CITIES } = await import(pathToFileURL(path.join(root, "src", "data", "windowCities.js")).href);
+const { CITY_PAGES } = await import(pathToFileURL(path.join(root, "src", "data", "cityPages.js")).href);
 
-const routes = ["/", "/holiday-giveaway", "/privacy-policy", ...SERVICES.map(s => `/services/${s.slug}`), ...AREAS.map(a => `/areas/${a.slug}`),
-  ...AREAS.filter(a => WINDOW_CITIES[a.slug]).map(a => `/window-cleaning/${a.slug}`)];
+const routes = ["/", "/holiday-giveaway", "/privacy-policy", ...SERVICES.map(s => `/services/${s.slug}`),
+  ...Object.values(CITY_PAGES).flatMap(({ base, cities }) => cities.map(c => `${base}/${c.slug}`))];
+
+// The sitemap lists every page except the giveaway, and nothing else.
+const sitemap = [...fs.readFileSync(path.join(dist, "sitemap.xml"), "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].replace(DOMAIN, ""));
+const wrong = [...routes.filter(r => r !== "/holiday-giveaway" && !sitemap.includes(r)), ...sitemap.filter(r => !routes.includes(r))];
+if (wrong.length) throw new Error(`public/sitemap.xml doesn't match the pages: ${wrong.join(", ")}`);
 
 const attr = v => String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 function setTag(html, re, value) {

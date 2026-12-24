@@ -28,7 +28,6 @@ export const ReviewCard = ({review}) => (
         }}>{!review.profile_photo_url&&review.author_name[0]}</div>
         <div>
           <div style={{fontFamily:fontDisplay,fontSize:12,fontWeight:700,letterSpacing:".04em",color:C.navy}}>{review.author_name}</div>
-          <div style={{fontFamily:fontSans,fontSize:11,color:`${C.navy}88`,marginTop:1}}>{review.relative_time_description}</div>
         </div>
       </div>
       <GoogleG size={20}/>
@@ -56,7 +55,8 @@ export const useGoogleReviews = () => {
 export const ReviewsSection = ({ heading = "What Our Customers Say", topic }) => {
   const { reviews, rating, totalReviews } = useGoogleReviews();
   // Reviews that mention this page's topic lead both rows. Each person only appears in one row.
-  const about = r => Boolean(topic) && r.text.toLowerCase().includes(topic);
+  // The company name has "solar" and "window" in it, so it's taken out before matching.
+  const about = r => Boolean(topic) && r.text.toLowerCase().replace(/peace solar( and window)?( cleaning)?/g, "").includes(topic);
   const ordered = topic ? [...reviews.filter(about), ...reviews.filter(r => !about(r))] : reviews;
   const half = Math.ceil(ordered.length / 2);
   const reviewsRow1 = topic ? ordered.filter((_, i) => i % 2 === 0) : ordered.slice(0, half);

@@ -1,9 +1,10 @@
 // /window-cleaning/<city>: window cleaning for one city. Same look and pieces as the service pages
-// (hero, plans, content, FAQ, reviews, CTA). The city hub (/areas/<city>) covers everything else we do there.
+// (hero, plans, content, FAQ, reviews, CTA). /areas/<city> is the solar page for the same city.
 import { STATS } from "../data/siteStats.js";
 import { useParams, Link } from "react-router-dom";
 import { AREAS, SERVICES, C, fontSerif, fontSans, fontDisplay, PHONE, PHONE_LINK, DOMAIN, BUSINESS_NAME, trackPhoneClick } from "../data/siteData";
 import { WINDOW_CITIES, WINDOW_INCLUDED, WINDOW_SHARED_FAQ } from "../data/windowCities";
+import { cityLink } from "../data/cityPages";
 import SEOHead from "../components/SEOHead";
 import PlansSection from "../components/PlansSection";
 import { ReviewsSection, GoogleG } from "../components/ReviewMarquee";
@@ -59,7 +60,7 @@ export default function WindowCityPage({ onQuizOpen }) {
 
   return (
     <div style={{ minHeight: "100vh", background: C.cream, color: C.navy, fontFamily: fontSans }}>
-      <SEOHead title={`Window Cleaning ${area.name}, CA | ${BUSINESS_NAME}`} description={city.metaDescription} path={path} schema={schema} />
+      <SEOHead title={`Window Cleaning ${area.name}, CA | Peace`} description={city.metaDescription} path={path} schema={schema} />
       <RevealStyles />
 
       {/* Breadcrumb */}
@@ -123,8 +124,8 @@ export default function WindowCityPage({ onQuizOpen }) {
       {/* Local proof */}
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 24px 72px" }}>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16 }}>
-          {[city.stat,
-            city.stat.value === `${STATS.reviews}+` ? { value: "Palm Desert", label: "Where our shop and crews are based" } : { value: `${STATS.reviews}+`, label: "Five-star Google reviews" },
+          {[{ value: "Palm Desert", label: "Where our shop and crews are based" },
+            { value: `${STATS.reviews}+`, label: "Five-star Google reviews" },
             { value: "Unlimited", label: "Rain insurance on quarterly plans" }].map((t, i) => (
             <Reveal key={i} delay={i * 0.08} style={{ height: "100%" }}>
               <div style={{ height: "100%", padding: "28px 24px", background: C.white, borderRadius: 20, boxShadow: "0 4px 16px rgba(0,0,0,.05)", textAlign: "center" }}>
@@ -164,10 +165,10 @@ export default function WindowCityPage({ onQuizOpen }) {
           <h2 style={h2Style}>{area.name} Neighborhoods We Serve</h2>
           <p style={{ ...bodyStyle, marginBottom: 20 }}>{city.neighborhoods}, and every other part of {area.name}.</p>
           <p style={bodyStyle}>
-            Also in {area.name}: <Link to={`/areas/${area.slug}`} style={{ color: C.navy, fontWeight: 600 }}>everything we do in {area.name}</Link>, including{" "}
+            Also in {area.name}:{" "}
             {otherServices.map((s, i) => (
               <span key={s.slug}>
-                <Link to={`/services/${s.slug}`} style={{ color: C.navy, fontWeight: 600 }}>{s.title.toLowerCase()}</Link>
+                <Link to={cityLink(s.slug, area.slug)} style={{ color: C.navy, fontWeight: 600 }}>{s.title.toLowerCase()}</Link>
                 {i < otherServices.length - 2 ? ", " : i === otherServices.length - 2 ? " and " : "."}
               </span>
             ))}
@@ -193,7 +194,7 @@ export default function WindowCityPage({ onQuizOpen }) {
       </section>
 
       {/* Reviews */}
-      <ReviewsSection topic="window" heading={`Trusted by Homeowners in ${area.name}`} />
+      <ReviewsSection topic="window" heading="What Homeowners Across the Valley Say" />
 
       {/* CTA */}
       <section style={{ background: C.navy, padding: "80px 24px", textAlign: "center" }}>

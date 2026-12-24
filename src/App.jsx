@@ -8,23 +8,8 @@ import {
 } from "lucide-react";
 import QuizModal from "./components/QuizModal";
 import { useGoogleReviews, GoogleG, ReviewCard, ReviewMarquee } from "./components/ReviewMarquee";
-import { trackPhoneClick } from "./data/siteData";
-
-/*
-  ╔══════════════════════════════════════════════════════════════╗
-  ║  IMAGE ASSETS — Google Drive (add referrerPolicy="no-referrer") ║
-  ║  For production: migrate to Cloudinary or your own CDN       ║
-  ╚══════════════════════════════════════════════════════════════╝
-*/
-const IMG = {
-  logo:      "https://lh3.googleusercontent.com/d/1ogIwyqP41cbmi0AhyMkIHTW5DHJqzSIX",
-  hero:      "https://lh3.googleusercontent.com/d/17yeef5yaqoLazZcZfvdqGzsLpQVxStM4",
-  story:     "https://lh3.googleusercontent.com/d/1PKnhwtemTrD4nSHGmijiNxAkulaZmGUr",
-  window:    "https://lh3.googleusercontent.com/d/1vZGU132_9oDTQuiXEoNtdMwf4yJ9g9G9",
-  solar:     "https://lh3.googleusercontent.com/d/1bM-4WuGFcO55nJzg--5a-EnGv0mpo57C",
-  bird:      "https://lh3.googleusercontent.com/d/1RoYPkmJZIf16iFOvw8eUHRLYXfEJHwla",
-  christmas: "https://lh3.googleusercontent.com/d/1wT6WDoT1C1o4mYRmhp8QpNz2Mj3kSHvB",
-};
+import { FooterCityLinks } from "./components/Layout";
+import { ADDRESS, IMG, trackPhoneClick } from "./data/siteData";
 
 /*
   ╔══════════════════════════════════════════════════════════════╗
@@ -130,11 +115,13 @@ const FadeIn = ({children,delay=0})=>{const ref=useFadeIn(delay);return<div ref=
 
 /* ★ ANIMATION 1: Counter hook — counts from 0 to target when scrolled into view */
 const useCountUp = (target, duration = 5000) => {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(target);
   const ref = useRef(null);
   const started = useRef(false);
 
+  // The built HTML holds the real number; the browser resets it to 0 before counting up.
   useEffect(() => {
+    setCount(0);
     const el = ref.current; if (!el) return;
     const obs = new IntersectionObserver(([e]) => {
       if (e.isIntersecting && !started.current) {
@@ -297,9 +284,10 @@ const ServiceCard = ({service,index}) => {
     <Link to={`/services/${slug}`} ref={ref} className="fade-in-up svc-card" style={{position:"relative",height:420,borderRadius:24,overflow:"hidden",cursor:"pointer",textDecoration:"none",display:"block"}}>
       <img src={service.img} alt={`${service.title} services in Coachella Valley`} referrerPolicy="no-referrer" style={{width:"100%",height:"100%",objectFit:"cover"}}/>
       <div style={{position:"absolute",inset:0,background:"linear-gradient(to top, rgba(61,75,101,.85) 0%, transparent 55%)"}}/>
-      <div style={{position:"absolute",bottom:28,left:28,color:C.cream}}>
+      <div style={{position:"absolute",bottom:28,left:28,right:28,color:C.cream}}>
         <div style={{opacity:.7,marginBottom:8}}>{service.icon}</div>
         <h4 style={{fontFamily:fontSerif,fontSize:22,fontWeight:400}}>{service.title}</h4>
+        <p style={{fontFamily:fontSans,fontSize:14,fontWeight:500,lineHeight:1.5,opacity:.9,marginTop:8}}>{service.text}</p>
       </div>
     </Link>
   );
@@ -354,10 +342,10 @@ export default function App() {
   }, []);
 
   const services = [
-    {title:"Window Cleaning",icon:<Wind size={22}/>,img:IMG.window},
-    {title:"Solar Cleaning",icon:<Sun size={22}/>,img:IMG.solar},
-    {title:"Bird Proofing",icon:<ShieldCheck size={22}/>,img:IMG.bird},
-    {title:"Holiday Lighting",icon:<Snowflake size={22}/>,img:IMG.christmas},
+    {title:"Window Cleaning",icon:<Wind size={22}/>,img:IMG.window,text:"Clean glass inside and out, with frames, sills and screens."},
+    {title:"Solar Cleaning",icon:<Sun size={22}/>,img:IMG.solar,text:"Dust and droppings washed off with purified water and soft brushes."},
+    {title:"Bird Proofing",icon:<ShieldCheck size={22}/>,img:IMG.bird,text:"Pigeon nests cleared and the gap under your panels sealed with mesh."},
+    {title:"Holiday Lighting",icon:<Snowflake size={22}/>,img:IMG.christmas,text:"Christmas lights provided, installed, taken down and stored."},
   ];
   const plans = [
     {name:"One-Time Cleaning",features:[{t:"Full Price",on:false},{t:"Auto-Scheduled",on:false},{t:"Unlimited Rain-Insurance",on:false}],hl:false,borderColor:"#000000"},
@@ -377,10 +365,10 @@ export default function App() {
       {/* ═══ 1 · HERO TEXT ═══ */}
       <section className="sec-hero-text" style={{paddingTop:110,paddingBottom:8,textAlign:"center",position:"relative",zIndex:2}}>
         <div className="hero-anim" style={{maxWidth:920,margin:"0 auto",padding:"0 24px"}}>
-          <span className="hero-anim-d1" style={{fontFamily:fontDisplay,fontWeight:700,letterSpacing:".25em",textTransform:"uppercase",fontSize:14,color:C.sage,display:"block",marginBottom:20}}>
-            The Valley's #1 Solar &amp; Window Cleaner
-          </span>
           <h1 className="hero-h1" style={{fontFamily:fontSerif,fontWeight:300,lineHeight:1.0,letterSpacing:"-.02em",marginBottom:28}}>
+            <span className="hero-anim-d1" style={{fontFamily:fontDisplay,fontWeight:700,lineHeight:"normal",letterSpacing:".25em",textTransform:"uppercase",fontSize:14,color:C.sage,display:"block",marginBottom:20}}>
+              Window &amp; Solar Panel Cleaning in the Coachella Valley
+            </span>{" "}
             Coachella Valley Homeowners — <span style={{fontStyle:"italic",color:C.sage,fontWeight:600}}>Never</span> worry about cleanings again
           </h1>
           <p className="hero-sub" style={{fontFamily:fontSans,fontWeight:500,color:`${C.navy}bb`,maxWidth:620,margin:"0 auto",lineHeight:1.8,marginBottom:40}}>
@@ -439,8 +427,8 @@ export default function App() {
               </p>
             </div>
             <div className="stats-row" style={{display:"flex",gap:14}}>
-              <AnimatedStat target={950} suffix="+" label="Families Served"/>
-              <AnimatedStat target={200} suffix="+" label="5-Star Reviews"/>
+              <AnimatedStat target={STATS.families} suffix="+" label="Families Served"/>
+              <AnimatedStat target={STATS.reviews} suffix="+" label="5-Star Reviews"/>
             </div>
           </div>
 
@@ -463,8 +451,8 @@ export default function App() {
             Over {STATS.families} families in the Coachella Valley trust PEACE for their window and solar cleaning needs.
           </p>
           <div style={{display:"flex",gap:14,marginTop:8,width:"100%",justifyContent:"center"}}>
-            <AnimatedStat target={950} suffix="+" label="Families Served"/>
-            <AnimatedStat target={200} suffix="+" label="5-Star Reviews"/>
+            <AnimatedStat target={STATS.families} suffix="+" label="Families Served"/>
+            <AnimatedStat target={STATS.reviews} suffix="+" label="5-Star Reviews"/>
           </div>
         </div>
 
@@ -604,9 +592,11 @@ export default function App() {
                   <a href="tel:7602995187" onClick={trackPhoneClick} style={{display:"flex",alignItems:"center",gap:8,fontFamily:fontSans,fontSize:14,color:C.navy,textDecoration:"none",marginBottom:10,fontWeight:600}}>
                     <Phone size={14}/> (760) 299-5187
                   </a>
-                  <p style={{fontFamily:fontSans,fontSize:14,color:`${C.navy}88`,fontWeight:500,lineHeight:1.6}}>Serving the entire Coachella Valley, CA</p>
+                  <p style={{fontFamily:fontSans,fontSize:14,color:`${C.navy}88`,fontWeight:500,lineHeight:1.6}}>{ADDRESS.street}<br/>{ADDRESS.city}</p>
+                  <p style={{fontFamily:fontSans,fontSize:14,color:`${C.navy}88`,fontWeight:500,lineHeight:1.6,marginTop:10}}>Serving the entire Coachella Valley, CA</p>
                 </div>
               </div>
+              <FooterCityLinks/>
               <div style={{borderTop:`1px solid ${C.navy}10`,paddingTop:24,display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:16}}>
                 <a href="#" style={{lineHeight:0}}><img src={IMG.logo} alt="Peace Logo" referrerPolicy="no-referrer" style={{height:50,width:"auto"}}/></a>
                 <span style={{fontFamily:fontDisplay,fontSize:10,letterSpacing:".2em",textTransform:"uppercase",opacity:.35}}>© 2026 Peace Solar & Window Cleaning. Coachella Valley, CA.</span>

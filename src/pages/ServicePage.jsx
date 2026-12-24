@@ -3,11 +3,15 @@ import { useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { SERVICES, AREAS, C, fontSerif, fontSans, fontDisplay, IMG, PHONE, PHONE_LINK, DOMAIN, trackPhoneClick } from "../data/siteData";
 import { initPixel, BIRD_PIXEL_ID } from "../lib/metaPixel";
+import { CITY_PAGES } from "../data/cityPages";
 import SEOHead from "../components/SEOHead";
 import PlansSection from "../components/PlansSection";
 import { ReviewsSection, GoogleG } from "../components/ReviewMarquee";
 import { Reveal, RevealStyles } from "../components/Reveal";
 import { Phone, ArrowRight, ChevronRight, Star } from "lucide-react";
+
+// The reviews that lead on each service page
+const REVIEW_TOPIC = { "solar-panel-cleaning": "solar", "window-cleaning": "window", "bird-proofing": "pigeon", "holiday-lighting": "christmas" };
 
 export default function ServicePage({ onQuizOpen }) {
   const { slug } = useParams();
@@ -21,6 +25,8 @@ export default function ServicePage({ onQuizOpen }) {
 
   if (!service) return <NotFound />;
 
+  const { base, cities } = CITY_PAGES[slug];
+  const moreAreas = AREAS.filter(a => !cities.some(c => c.slug === a.slug));
   const otherServices = SERVICES.filter(s => s.slug !== slug);
 
   const schema = {
@@ -102,7 +108,7 @@ export default function ServicePage({ onQuizOpen }) {
 
       {/* Plans — Window Cleaning & Solar Panel Cleaning only (same section as the home page) */}
       {(slug === "window-cleaning" || slug === "solar-panel-cleaning") && (
-        <PlansSection onQuizOpen={onQuizOpen} />
+        <PlansSection onQuizOpen={onQuizOpen} rainNote={slug === "solar-panel-cleaning"} />
       )}
 
       {/* Content Sections */}
@@ -176,7 +182,7 @@ export default function ServicePage({ onQuizOpen }) {
       )}
 
       {/* Reviews Marquee */}
-      <ReviewsSection topic={service.slug === "window-cleaning" ? "window" : undefined} heading={`What Customers Say About Our ${service.shortTitle}`} />
+      <ReviewsSection topic={REVIEW_TOPIC[slug]} heading="What Homeowners Across the Valley Say" />
 
       {/* CTA Section */}
       <section style={{ background: C.navy, padding: "80px 24px", textAlign: "center" }}>
@@ -208,9 +214,9 @@ export default function ServicePage({ onQuizOpen }) {
             </h2>
           </Reveal>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 16 }}>
-            {AREAS.map((area, i) => (
+            {cities.map((area, i) => (
               <Reveal key={area.slug} delay={i * 0.06} style={{ height: "100%" }}>
-                <Link to={slug === "window-cleaning" ? `/window-cleaning/${area.slug}` : `/areas/${area.slug}`} style={{
+                <Link to={`${base}/${area.slug}`} style={{
                   display: "block", height: "100%",
                   padding: "20px 24px", background: C.offwhite, borderRadius: 14,
                   textDecoration: "none", color: C.navy, fontFamily: fontDisplay,
@@ -222,6 +228,11 @@ export default function ServicePage({ onQuizOpen }) {
               </Reveal>
             ))}
           </div>
+          {moreAreas.length > 0 && (
+            <p style={{ fontSize: 15, fontWeight: 500, color: `${C.navy}aa`, lineHeight: 1.8, marginTop: 24, textAlign: "center" }}>
+              We also serve {moreAreas.map(a => a.name).join(", ")}.
+            </p>
+          )}
         </div>
       </section>
 

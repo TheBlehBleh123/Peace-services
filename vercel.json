@@ -3,13 +3,33 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/window-cleaning/california/:city(palm-desert|la-quinta|indio|rancho-mirage|cathedral-city|coachella|indian-wells|bermuda-dunes|palm-springs|desert-hot-springs)",
+      "source": "/window-cleaning/california/:city(palm-desert|palm-springs|rancho-mirage|la-quinta|indian-wells|cathedral-city|indio|desert-hot-springs|bermuda-dunes|coachella)",
       "destination": "/window-cleaning/:city",
       "permanent": true
     },
     {
-      "source": "/solar-cleaning/california/:path*",
-      "destination": "/services/solar-panel-cleaning",
+      "source": "/solar-cleaning/california/:city(palm-desert|palm-springs|rancho-mirage|la-quinta|indian-wells|cathedral-city|indio|desert-hot-springs|bermuda-dunes|coachella)",
+      "destination": "/areas/:city",
+      "permanent": true
+    },
+    {
+      "source": "/solar-panel-cleaning/california/:city(palm-desert|palm-springs|rancho-mirage|la-quinta|indian-wells|cathedral-city|indio|desert-hot-springs|bermuda-dunes|coachella)",
+      "destination": "/areas/:city",
+      "permanent": true
+    },
+    {
+      "source": "/bird-proofing/california/:city(palm-desert|desert-hot-springs|thousand-palms|indio|coachella|cathedral-city)",
+      "destination": "/bird-proofing/:city",
+      "permanent": true
+    },
+    {
+      "source": "/solar-panel-bird-proofing/california/:city(palm-desert|desert-hot-springs|thousand-palms|indio|coachella|cathedral-city)",
+      "destination": "/bird-proofing/:city",
+      "permanent": true
+    },
+    {
+      "source": "/holiday-lighting/california/:city(palm-springs|palm-desert|la-quinta|rancho-mirage|indian-wells)",
+      "destination": "/christmas-light-installation/:city",
       "permanent": true
     },
     {
@@ -18,12 +38,62 @@
       "permanent": true
     },
     {
+      "source": "/solar-cleaning/california/:path*",
+      "destination": "/services/solar-panel-cleaning",
+      "permanent": true
+    },
+    {
+      "source": "/solar-panel-cleaning/california/:path*",
+      "destination": "/services/solar-panel-cleaning",
+      "permanent": true
+    },
+    {
       "source": "/bird-proofing/california/:path*",
       "destination": "/services/bird-proofing",
       "permanent": true
     },
     {
+      "source": "/solar-panel-bird-proofing/california/:path*",
+      "destination": "/services/bird-proofing",
+      "permanent": true
+    },
+    {
       "source": "/holiday-lighting/california/:path*",
+      "destination": "/services/holiday-lighting",
+      "permanent": true
+    },
+    {
+      "source": "/window-cleaning",
+      "destination": "/services/window-cleaning",
+      "permanent": true
+    },
+    {
+      "source": "/solar-cleaning",
+      "destination": "/services/solar-panel-cleaning",
+      "permanent": true
+    },
+    {
+      "source": "/solar-panel-cleaning",
+      "destination": "/services/solar-panel-cleaning",
+      "permanent": true
+    },
+    {
+      "source": "/bird-proofing",
+      "destination": "/services/bird-proofing",
+      "permanent": true
+    },
+    {
+      "source": "/solar-panel-bird-proofing",
+      "destination": "/services/bird-proofing",
+      "permanent": true
+    },
+    {
+      "source": "/holiday-lighting",
+      "destination": "/services/holiday-lighting",
+      "permanent": true
+    },
+    {
+      "source": "/christmas-light-installation",
       "destination": "/services/holiday-lighting",
       "permanent": true
     },

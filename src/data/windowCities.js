@@ -1,19 +1,14 @@
 /*
   Window cleaning city pages: /window-cleaning/<city slug>.
-  One page per city in AREAS. Each page owns the search "window cleaning <city>", while
-  /areas/<city> stays the city hub (solar, bird proofing, everything we do there).
-
-  Job counts are real: completed HCP jobs with window cleaning in the description, by service
-  address city, June 2025 – Dec 14, 2026 (rounded down). Plan visits logged as "Visit #N" aren't
-  counted, so these are floors. The numbers live in siteStats.js, refreshed by scripts/site_stats.py.
+  One page per city in AREAS. Each page owns the search "window cleaning <city>";
+  /areas/<city> owns "solar panel cleaning <city>". No job or home counts per city (owner, 12/23/2026).
 */
 
 import { STATS } from "./siteStats.js";
 
 export const WINDOW_CITIES = {
   "palm-springs": {
-    stat: { value: `${STATS.windows["palm-springs"]}+`, label: "Window cleanings completed in Palm Springs" },
-    metaDescription: `Window cleaning in Palm Springs, CA, from mid-century glass walls to clerestories. ${STATS.windows["palm-springs"]}+ Palm Springs window cleanings done, ${STATS.reviews}+ five-star reviews. Inside and out, streak-free guaranteed.`,
+    metaDescription: `Window cleaning in Palm Springs, CA, from mid-century glass walls to clerestories. ${STATS.reviews}+ five-star reviews. Inside and out, streak-free guaranteed.`,
     heroSubtext: "Palm Springs is our busiest city for windows. Mid-century glass walls, clerestories and sliders that face straight into the wind: we clean them inside and out, and we come back if you find a single streak.",
     intro: `More of our window cleanings happen in Palm Springs than anywhere else in the valley. That isn't an accident. Palm Springs homes are built around glass: the floor-to-ceiling walls of the Alexander houses in Twin Palms, the clerestory strips in Racquet Club Estates, the big sliders that open the living room onto the pool in Deepwell and Tahquitz River Estates. When that glass is dirty, the whole house feels it.
 
@@ -28,13 +23,12 @@ The north end of town sits closest to the San Gorgonio Pass, and on a windy afte
     faq: [
       { q: "Can you clean clerestory and high windows on mid-century homes in Palm Springs?", a: "Yes. Clerestories, glass walls and second-story windows are a normal part of our Palm Springs work. We bring the right poles and ladders and clean them with the same care as the ground-floor glass." },
       { q: "Do you clean vacation rentals in Palm Springs between guests?", a: "Yes. Many of our Palm Springs customers are rental owners. Tell us your check-in dates and we'll schedule around them, or put the home on a plan so it's cleaned on a set schedule." },
-      { q: "How often should windows be cleaned in North Palm Springs?", a: "Homes near the wind corridor usually look best with quarterly cleaning. Our Quarterly Pro Package saves 20% on every clean and includes unlimited rain insurance, so a dusty storm doesn't undo your clean." },
+      { q: "How often should windows be cleaned in North Palm Springs?", a: "Homes near the wind corridor usually look best with quarterly cleaning. Our Quarterly Pro Package saves 20% on every clean and includes unlimited rain insurance, so if rain spots the glass between cleans, we come back." },
     ],
   },
 
   "palm-desert": {
-    stat: { value: `${STATS.windows["palm-desert"]}+`, label: "Window cleanings completed in Palm Desert" },
-    metaDescription: `Window cleaning in Palm Desert, CA, from a team based right here in Palm Desert. ${STATS.windows["palm-desert"]}+ local window cleanings done, ${STATS.reviews}+ five-star reviews. Inside and out, streak-free guaranteed.`,
+    metaDescription: `Window cleaning in Palm Desert, CA, from a team based right here in Palm Desert. ${STATS.reviews}+ five-star reviews. Inside and out, streak-free guaranteed.`,
     heroSubtext: "Our shop is in Palm Desert, so our crews are in your neighborhood every week. We clean windows inside and out, screens and tracks included with the interior, and we come back if you find a single streak.",
     intro: `Peace is based in Palm Desert. Our shop is on Sego Lane, our trucks roll out from here every morning, and Palm Desert is one of the cities where we clean the most windows. When you book with us, you're booking a local crew that can usually find a day that works for you.
 
@@ -54,8 +48,7 @@ Palm Desert has two very different kinds of homes when it comes to glass. North 
   },
 
   "rancho-mirage": {
-    stat: { value: `${STATS.windows["rancho-mirage"]}+`, label: "Window cleanings completed in Rancho Mirage" },
-    metaDescription: `Window cleaning in Rancho Mirage, CA, for view homes, country clubs and estates. ${STATS.windows["rancho-mirage"]}+ Rancho Mirage window cleanings done, ${STATS.reviews}+ five-star reviews. Inside and out, streak-free guaranteed.`,
+    metaDescription: `Window cleaning in Rancho Mirage, CA, for view homes, country clubs and estates. ${STATS.reviews}+ five-star reviews. Inside and out, streak-free guaranteed.`,
     heroSubtext: "Rancho Mirage homes are built for the view, and the view is only as good as the glass. We clean windows inside and out with care for your home, your floors and your schedule.",
     intro: `Rancho Mirage is one of our busiest window cities, and the homes explain why. Thunderbird Heights sits up on the hillside with glass facing the whole valley. Mission Hills, Morningside and Tamarisk wrap around fairways. The Springs and the other gated communities across town are full of homes with big sliders, atriums and courtyard glass. When the windows are clean, these homes look the way they were meant to.
 
@@ -75,8 +68,7 @@ Our Rancho Mirage customers expect a careful crew, and that's how we work. Many 
   },
 
   "la-quinta": {
-    stat: { value: `${STATS.windows["la-quinta"]}+`, label: "Window cleanings completed in La Quinta" },
-    metaDescription: `Window cleaning in La Quinta, CA, from PGA West to the Cove. ${STATS.windows["la-quinta"]}+ La Quinta window cleanings done, ${STATS.reviews}+ five-star reviews. Inside and out, screens and tracks, streak-free guaranteed.`,
+    metaDescription: `Window cleaning in La Quinta, CA, from PGA West to the Cove. ${STATS.reviews}+ five-star reviews. Inside and out, screens and tracks, streak-free guaranteed.`,
     heroSubtext: "From PGA West to the Cove, La Quinta homes face the Santa Rosa Mountains. We clean the glass inside and out so you can actually see them.",
     intro: `La Quinta homes are built around the mountains. In the Cove, the Santa Rosas rise right behind the back wall. In PGA West, Tradition and Rancho La Quinta, homes look across fairways to the peaks. That's why so many La Quinta homes have big view windows and wide sliders, and why dirty glass is so noticeable here.
 
@@ -96,10 +88,9 @@ We clean windows all over La Quinta, from the older Cove homes off Avenida Bermu
   },
 
   "cathedral-city": {
-    stat: { value: `${STATS.windows["cathedral-city"]}+`, label: "Window cleanings completed in Cathedral City" },
-    metaDescription: `Window cleaning in Cathedral City, CA, for homes from Cathedral Canyon to Rio Vista. ${STATS.windows["cathedral-city"]}+ Cathedral City window cleanings done, ${STATS.reviews}+ five-star reviews. Streak-free guaranteed.`,
+    metaDescription: `Window cleaning in Cathedral City, CA, for homes from Cathedral Canyon to Rio Vista. ${STATS.reviews}+ five-star reviews. Streak-free guaranteed.`,
     heroSubtext: "Cathedral City sits right between the wind of Palm Springs and the golf courses of Rancho Mirage, and its windows get a bit of both. We clean them inside and out, streak-free.",
-    intro: `Cathedral City is in the middle of the valley in every sense. The north side, up toward Rio Vista and Vista del Monte, catches the same wind that blows through north Palm Springs. The south side, around Cathedral Canyon, Desert Princess and the cove, has more golf and more sprinklers. Our crews clean windows on both sides of town and see the difference in the glass.
+    intro: `Cathedral City is in the middle of the valley in every sense. The north side, up toward Rio Vista, Desert Princess and Vista del Monte, catches the same wind that blows through north Palm Springs. The south side, around Cathedral Canyon and the cove, has more golf and more sprinklers. Our crews clean windows on both sides of town and see the difference in the glass.
 
 Many Cathedral City homes are single-story with big front windows and sliders to the yard, which makes regular cleaning easy to keep up with. We also clean for families who just want the house to look right before the holidays, a party or a sale.`,
     localChallenges: `**Wind on the north side.** Homes north of Dinah Shore Drive get more blowing sand, which settles on the glass and in screens after every windy stretch.
@@ -110,15 +101,14 @@ Many Cathedral City homes are single-story with big front windows and sliders to
     timing: `In Cathedral City, the most common times to book are the fall, before guests and the holidays, and the spring, after the windy months. If you're getting ready to sell or rent, a window clean is one of the simplest ways to make the house photograph better. A quarterly plan keeps the glass clear all year with no reminders needed.`,
     neighborhoods: "Cathedral Canyon, Desert Princess, Panorama, Dream Homes, Vista del Monte, Rio Vista, Cathedral City Cove, Date Palm Country Club",
     faq: [
-      { q: "Do you clean windows on both sides of Cathedral City?", a: "Yes. We clean homes from Rio Vista and Vista del Monte on the north side down to Cathedral Canyon, Desert Princess and the cove." },
+      { q: "Do you clean windows on both sides of Cathedral City?", a: "Yes. We clean homes from Rio Vista, Desert Princess and Vista del Monte on the north side down to Cathedral Canyon and the cove." },
       { q: "Can you clean my windows before I sell or rent my Cathedral City home?", a: "Yes. Clean windows make a big difference in listing photos and showings. Tell us your photo or listing date and we'll schedule around it." },
       { q: "Is exterior-only window cleaning enough?", a: "For many homes, exterior cleaning between full cleans keeps things looking great. Most customers add the interior, with screens and tracks, once or twice a year." },
     ],
   },
 
   "indio": {
-    stat: { value: `${STATS.windows["indio"]}+`, label: "Window cleanings completed in Indio" },
-    metaDescription: `Window cleaning in Indio, CA, from Shadow Hills to Terra Lago. ${STATS.windows["indio"]}+ Indio window cleanings done, ${STATS.reviews}+ five-star reviews. Inside and out, screens and tracks, streak-free guaranteed.`,
+    metaDescription: `Window cleaning in Indio, CA, from Shadow Hills to Terra Lago. ${STATS.reviews}+ five-star reviews. Inside and out, screens and tracks, streak-free guaranteed.`,
     heroSubtext: "Indio is growing fast, and so is our work there. We clean windows for newer homes and established neighborhoods alike, inside and out, streak-free.",
     intro: `Indio is one of the fastest-growing cities in the valley, and a lot of our Indio window work is in the newer communities: Shadow Hills, Sun City Shadow Hills, Terra Lago and the developments around them. New homes have their own window challenge. Construction dust from the lots next door keeps blowing in for years, and it lands on every pane.
 
@@ -138,8 +128,7 @@ We also clean in the established parts of Indio, from the golf communities at In
   },
 
   "indian-wells": {
-    stat: { value: `${STATS.windows["indian-wells"]}+`, label: "Window cleanings completed in Indian Wells" },
-    metaDescription: `Window cleaning in Indian Wells, CA, for estates and country club homes. ${STATS.windows["indian-wells"]}+ Indian Wells window cleanings done, ${STATS.reviews}+ five-star reviews. Careful crews, streak-free guaranteed.`,
+    metaDescription: `Window cleaning in Indian Wells, CA, for estates and country club homes. ${STATS.reviews}+ five-star reviews. Careful crews, streak-free guaranteed.`,
     heroSubtext: "Indian Wells homes have some of the largest glass in the valley. We clean it carefully, inside and out, and we treat your home the way you would.",
     intro: `Indian Wells is a small city with big glass. Homes in The Vintage Club, Eldorado, Indian Wells Country Club and The Reserve are built around views of the mountains and the fairways, with window walls, tall entries and large sliders. These are homes where a streak shows, so we clean them with care and check our work before we leave.
 
@@ -159,28 +148,26 @@ Many of our Indian Wells customers are seasonal, and many keep their homes on a 
   },
 
   "desert-hot-springs": {
-    stat: { value: `${STATS.homes["desert-hot-springs"]}+`, label: "Desert Hot Springs homes served" },
-    metaDescription: `Window cleaning in Desert Hot Springs, CA, where the wind never lets up. ${STATS.homes["desert-hot-springs"]}+ DHS homes served, ${STATS.reviews}+ five-star reviews. Inside and out, screens and tracks, streak-free guaranteed.`,
+    metaDescription: `Window cleaning in Desert Hot Springs, CA, where the wind never lets up. ${STATS.reviews}+ five-star reviews. Inside and out, screens and tracks, streak-free guaranteed.`,
     heroSubtext: "Desert Hot Springs gets more wind than almost anywhere in the valley, and your windows show it. We clean them inside and out, screens and tracks included with the interior.",
     intro: `Desert Hot Springs sits on the north side of the valley, closer to the San Gorgonio Pass than any other city we serve. That means wind, and wind means sand on the glass. Homes up on Miracle Hill and around Mission Lakes have some of the best views in the desert, and some of the dustiest windows.
 
-We've served more than 75 homes in Desert Hot Springs, mostly for solar panels, which take the same beating as the windows, and we clean the glass there too. If your windows look hazy a week after you clean them yourself, that's the wind, not you.`,
+We're in Desert Hot Springs often for solar panels, which take the same beating as the windows, and we clean the glass there too. If your windows look hazy a week after you clean them yourself, that's the wind, not you.`,
     localChallenges: `**Wind from the pass.** Desert Hot Springs gets strong, steady wind for much of the year. Sand settles on every pane and packs into screens and slider tracks.
 
 **Hillside views.** Homes on Miracle Hill and the higher streets have big view windows that catch the most wind and the most sun.
 
 **Dust in the screens.** Screens trap sand before it reaches the glass. Clean screens make a bigger difference here than anywhere else in the valley.`,
-    timing: `In Desert Hot Springs, windows get dirty faster than in the rest of the valley, so many homeowners clean more often. Spring, after the windiest months, is the most popular time. A quarterly plan saves 20% on every clean and includes unlimited rain insurance, which matters when a dusty storm rolls through right after a clean.`,
+    timing: `In Desert Hot Springs, windows get dirty faster than in the rest of the valley, so many homeowners clean more often. Spring, after the windiest months, is the most popular time. A quarterly plan saves 20% on every clean and includes unlimited rain insurance, which matters when rain mixes with the dust right after a clean.`,
     neighborhoods: "Miracle Hill, Mission Lakes, Desert Crest, Sky Valley, Two Bunch Palms area, Palm Drive corridor",
     faq: [
-      { q: "Do you serve Desert Hot Springs for window cleaning?", a: "Yes. We've served more than 75 homes in Desert Hot Springs, and we clean windows across the city, from Mission Lakes to Miracle Hill and Sky Valley." },
+      { q: "Do you serve Desert Hot Springs for window cleaning?", a: "Yes. We clean windows across the city, from Mission Lakes to Miracle Hill, and in nearby Sky Valley." },
       { q: "Why do my windows get dirty so fast in Desert Hot Springs?", a: "Desert Hot Springs is close to the San Gorgonio Pass, so it gets more wind than most of the valley. Blowing sand sticks to the glass, especially after dew or sprinklers. Regular cleaning is the only real fix." },
       { q: "Can you clean my solar panels and windows on the same visit?", a: "Yes. Many Desert Hot Springs customers bundle both. One visit, both done, and you save on our plans." },
     ],
   },
 
   "bermuda-dunes": {
-    stat: { value: `${STATS.reviews}+`, label: "Five-star Google reviews across the valley" },
     metaDescription: `Window cleaning in Bermuda Dunes, CA, for country club and fairway homes. ${STATS.reviews}+ five-star reviews. Inside and out, screens and tracks, streak-free guaranteed. Get a quick quote.`,
     heroSubtext: "Bermuda Dunes is a short drive from our Palm Desert shop. We clean windows inside and out for country club homes and the neighborhoods around them.",
     intro: `Bermuda Dunes is a quiet community between Palm Desert and Indio, and it's a short drive from our shop on Sego Lane. Much of it is built around the Bermuda Dunes Country Club, where homes back onto the fairways and the sprinklers run most nights.
@@ -201,21 +188,20 @@ We clean windows in Bermuda Dunes for full-time residents and seasonal owners al
   },
 
   "coachella": {
-    stat: { value: `${STATS.homes["coachella"]}+`, label: "Coachella homes served" },
     metaDescription: `Window cleaning in Coachella, CA, for newer homes and growing neighborhoods. ${STATS.reviews}+ five-star reviews across the valley. Inside and out, screens and tracks, streak-free guaranteed.`,
     heroSubtext: "Coachella is one of the newest parts of the valley, and its homes deal with construction dust and wind. We clean windows inside and out so the glass stays clear.",
     intro: `Coachella is the east end of the valley and one of its fastest-growing cities. Many homes are new, in developments that are still being built around them, and that means dust: graded lots, open fields and farm land all send fine dirt onto nearby windows.
 
-We've served more than 25 homes in Coachella, mostly for solar panels, and we clean windows there too. If you're in a newer neighborhood and the glass never seems to stay clean, that's the construction and the open land around you.`,
+A lot of our work in Coachella is bird proofing and solar panel cleaning, and we clean windows there too. If you're in a newer neighborhood and the glass never seems to stay clean, that's the construction and the open land around you.`,
     localChallenges: `**Construction dust.** New building around Coachella keeps sending dust onto finished homes nearby.
 
 **Farm and open land.** Fields and open desert around the city mean more blowing dirt, especially in spring.
 
 **Afternoon sun.** West-facing glass gets baked by the afternoon sun, which sets dust and water spots onto the glass.`,
     timing: `Spring, after the windy months, and fall are the most common times Coachella homeowners book. A quarterly plan keeps the glass clear all year and includes unlimited rain insurance.`,
-    neighborhoods: "La Entrada, Avenue 50 corridor, Avenue 52 area, Bagdouma Park area, Downtown Coachella",
+    neighborhoods: "Avenue 50 corridor, Avenue 52 area, Bagdouma Park area, Downtown Coachella",
     faq: [
-      { q: "Do you serve Coachella for window cleaning?", a: "Yes. We clean windows in Coachella and across the east valley. We've served more than 25 Coachella homes so far." },
+      { q: "Do you serve Coachella for window cleaning?", a: "Yes. We clean windows in Coachella and across the east valley." },
       { q: "Can you clean windows on a new home?", a: "Yes. New homes often have construction dust, stickers and paint specks on the glass. Tell us when you book so we plan the right amount of time." },
       { q: "Can you clean my solar panels too?", a: "Yes. Many Coachella homes have solar, and we can clean both on the same visit." },
     ],

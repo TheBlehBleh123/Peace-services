@@ -8,6 +8,7 @@ import { useReveal } from "../hooks/useReveal";
   (sourced from the canonical PLANS export in siteData). It is fully self-contained:
   it ships its own scoped CSS reset + grid + reveal animation so it renders identically
   on pages that don't include the home page's GlobalStyles (e.g. ServicePage).
+  rainNote: on the solar page, says that rain insurance is for window plans only.
 */
 
 const PlansStyles = () => (
@@ -23,7 +24,7 @@ const PlansStyles = () => (
   `}</style>
 );
 
-const PricingCard = ({ plan, index }) => {
+const PricingCard = ({ plan, index, rainNote }) => {
   const ref = useReveal(index * 0.18);
   return (
     <div ref={ref} className="ps-price-card" style={{
@@ -37,7 +38,7 @@ const PricingCard = ({ plan, index }) => {
       <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: 18, flexGrow: 1 }}>
         {plan.features.map(f => (
           <li key={f.t} style={{ display: "flex", alignItems: "center", gap: 14, opacity: f.on ? 1 : .4, fontFamily: fontSans, fontSize: 15, color: C.navy }}>
-            {f.on ? <Check size={16} color={C.sage} /> : <X size={16} color="#c97070" />}{f.t}
+            {f.on ? <Check size={16} color={C.sage} /> : <X size={16} color="#c97070" />}{f.t}{rainNote && f.t.includes("Rain") ? " (window plans only)" : ""}
           </li>
         ))}
       </ul>
@@ -45,7 +46,7 @@ const PricingCard = ({ plan, index }) => {
   );
 };
 
-export default function PlansSection({ onQuizOpen }) {
+export default function PlansSection({ onQuizOpen, rainNote = false }) {
   const headingRef = useReveal(0);
   return (
     <section id="plans" className="ps-root" style={{ padding: "100px 24px", background: C.navy, color: C.cream }}>
@@ -58,7 +59,7 @@ export default function PlansSection({ onQuizOpen }) {
           </div>
         </div>
         <div className="ps-grid" style={{ marginBottom: 56 }}>
-          {PLANS.map((plan, i) => <PricingCard key={i} plan={plan} index={i} />)}
+          {PLANS.map((plan, i) => <PricingCard key={i} plan={plan} index={i} rainNote={rainNote} />)}
         </div>
         <div style={{ textAlign: "center" }}>
           <button onClick={onQuizOpen} style={{

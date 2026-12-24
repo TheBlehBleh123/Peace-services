@@ -22,7 +22,6 @@ export default function PrivacyPage() {
     <main style={{ background: C.cream, color: C.navy, padding: "150px 24px 90px" }}>
       <SEOHead title={`Privacy Policy | ${BUSINESS_NAME}`} path="/privacy-policy"
         description="How Peace Solar & Window Cleaning collects, uses and protects your information, and how to stop our emails or texts." />
-      <style>{`@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap');body{margin:0}`}</style>
       <div style={{ maxWidth: 760, margin: "0 auto" }}>
         <h1 style={{ fontFamily: fontSerif, fontSize: "clamp(34px,5vw,52px)", fontWeight: 400, margin: "0 0 10px" }}>Privacy Policy</h1>
         <p style={{ ...p, color: `${C.navy}cc` }}>Effective and last updated: {UPDATED}</p>

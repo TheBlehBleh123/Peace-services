@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { C, fontSerif, fontSans, fontDisplay, IMG, PHONE_LINK, AREAS, SERVICES, trackPhoneClick } from "../data/siteData";
+import { C, fontSerif, fontSans, fontDisplay, IMG, PHONE_LINK, AREAS, SERVICES, ADDRESS, trackPhoneClick } from "../data/siteData";
+import { CITY_PAGES } from "../data/cityPages";
 import { Phone, Menu, XIcon, ChevronDown } from "lucide-react";
 
 /** Shared Navbar + Footer for all pages (not homepage, which has its own) */
@@ -111,6 +112,26 @@ export function SiteNavbar({ onQuizOpen }) {
   );
 }
 
+// Small rows of links to the city pages. Used in this footer and in the home page's own footer.
+export function FooterCityLinks() {
+  const rows = [["window-cleaning", "Window Cleaning"], ["bird-proofing", "Bird Proofing"], ["holiday-lighting", "Christmas Lights"]];
+  return (
+    <div style={{ marginBottom: 32 }}>
+      {rows.map(([service, label]) => (
+        <p key={service} style={{ fontFamily: fontSans, fontSize: 13, fontWeight: 500, color: `${C.navy}88`, lineHeight: 2, margin: "0 0 6px" }}>
+          <strong style={{ color: C.navy, fontWeight: 600 }}>{label}:</strong>{" "}
+          {CITY_PAGES[service].cities.map((c, i) => (
+            <span key={c.slug}>
+              {i > 0 && " · "}
+              <Link to={`${CITY_PAGES[service].base}/${c.slug}`} style={{ color: "inherit", textDecoration: "none", whiteSpace: "nowrap" }}>{c.name}</Link>
+            </span>
+          ))}
+        </p>
+      ))}
+    </div>
+  );
+}
+
 export function SiteFooter() {
   return (
     <footer style={{ padding: "64px 24px 48px", borderTop: `1px solid ${C.navy}12`, background: C.cream }}>
@@ -149,10 +170,14 @@ export function SiteFooter() {
               <Phone size={14} /> (760) 299-5187
             </a>
             <p style={{ fontFamily: fontSans, fontSize: 14, color: `${C.navy}88`, fontWeight: 500, lineHeight: 1.6 }}>
+              {ADDRESS.street}<br />{ADDRESS.city}
+            </p>
+            <p style={{ fontFamily: fontSans, fontSize: 14, color: `${C.navy}88`, fontWeight: 500, lineHeight: 1.6, marginTop: 10 }}>
               Serving the entire Coachella Valley, CA
             </p>
           </div>
         </div>
+        <FooterCityLinks />
         <div style={{ borderTop: `1px solid ${C.navy}10`, paddingTop: 24, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 16 }}>
           <Link to="/" style={{ lineHeight: 0 }}>
             <img src={IMG.logo} alt="Peace Logo" referrerPolicy="no-referrer" style={{ height: 50, width: "auto" }} />
