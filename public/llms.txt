@@ -36,8 +36,8 @@ Coachella Valley, California: Palm Desert, La Quinta, Indio, Rancho Mirage, Cath
 - Quote: https://www.peace-services.com (click "Get a Quick and Easy Quote")
 
 ## Key Facts
-- 850+ families served
-- 290+ five-star Google reviews
+- %FAMILIES%+ families served
+- %REVIEWS%+ five-star Google reviews
 - 5.0 average rating
 - Locally owned and operated
 - Serves both residential and commercial properties

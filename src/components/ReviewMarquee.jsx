@@ -1,3 +1,4 @@
+import { STATS } from "../data/siteStats.js";
 import { Star } from "lucide-react";
 import { FALLBACK_REVIEWS, C, fontSans, fontDisplay } from "../data/siteData";
 
@@ -48,16 +49,18 @@ export const ReviewMarquee = ({reviews,reverse=false,speed=45}) => (
 );
 
 export const useGoogleReviews = () => {
-  return { reviews: FALLBACK_REVIEWS, rating: 5, totalReviews: 290 };
+  return { reviews: FALLBACK_REVIEWS, rating: 5, totalReviews: STATS.reviews };
 };
 
 /* ═══ REVIEWS SECTION — reusable across pages ═══ */
-export const ReviewsSection = ({ heading = "What Our Customers Say" }) => {
+export const ReviewsSection = ({ heading = "What Our Customers Say", topic }) => {
   const { reviews, rating, totalReviews } = useGoogleReviews();
-  // Split reviews between rows — each person only appears in one row
-  const halfReviews = Math.ceil(reviews.length / 2);
-  const reviewsRow1 = reviews.slice(0, halfReviews);
-  const reviewsRow2 = reviews.slice(halfReviews);
+  // Reviews that mention this page's topic lead both rows. Each person only appears in one row.
+  const about = r => Boolean(topic) && r.text.toLowerCase().includes(topic);
+  const ordered = topic ? [...reviews.filter(about), ...reviews.filter(r => !about(r))] : reviews;
+  const half = Math.ceil(ordered.length / 2);
+  const reviewsRow1 = topic ? ordered.filter((_, i) => i % 2 === 0) : ordered.slice(0, half);
+  const reviewsRow2 = topic ? ordered.filter((_, i) => i % 2 === 1) : ordered.slice(half);
 
   return (
     <section style={{ padding: "80px 0", background: C.cream, overflow: "hidden" }}>

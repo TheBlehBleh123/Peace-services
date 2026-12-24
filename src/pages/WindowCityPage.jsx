@@ -1,5 +1,6 @@
 // /window-cleaning/<city>: window cleaning for one city. Same look and pieces as the service pages
 // (hero, plans, content, FAQ, reviews, CTA). The city hub (/areas/<city>) covers everything else we do there.
+import { STATS } from "../data/siteStats.js";
 import { useParams, Link } from "react-router-dom";
 import { AREAS, SERVICES, C, fontSerif, fontSans, fontDisplay, PHONE, PHONE_LINK, DOMAIN, BUSINESS_NAME, trackPhoneClick } from "../data/siteData";
 import { WINDOW_CITIES, WINDOW_INCLUDED, WINDOW_SHARED_FAQ } from "../data/windowCities";
@@ -107,7 +108,7 @@ export default function WindowCityPage({ onQuizOpen }) {
         <div className="hero-anim-d3" style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 20, background: C.cream, border: `1px solid ${C.navy}15`, borderRadius: 999, padding: "8px 18px", width: "fit-content" }}>
           <GoogleG size={16} />
           <div style={{ display: "flex", gap: 2 }}>{[...Array(5)].map((_, i) => <Star key={i} size={13} fill="#FBBC05" color="#FBBC05" />)}</div>
-          <span style={{ fontFamily: fontDisplay, fontSize: 12, fontWeight: 700, color: C.navy, letterSpacing: ".03em" }}>290+ Five-Star Reviews</span>
+          <span style={{ fontFamily: fontDisplay, fontSize: 12, fontWeight: 700, color: C.navy, letterSpacing: ".03em" }}>{STATS.reviews}+ Five-Star Reviews</span>
         </div>
       </header>
 
@@ -123,7 +124,7 @@ export default function WindowCityPage({ onQuizOpen }) {
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 24px 72px" }}>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16 }}>
           {[city.stat,
-            city.stat.value === "290+" ? { value: "Palm Desert", label: "Where our shop and crews are based" } : { value: "290+", label: "Five-star Google reviews" },
+            city.stat.value === `${STATS.reviews}+` ? { value: "Palm Desert", label: "Where our shop and crews are based" } : { value: `${STATS.reviews}+`, label: "Five-star Google reviews" },
             { value: "Unlimited", label: "Rain insurance on quarterly plans" }].map((t, i) => (
             <Reveal key={i} delay={i * 0.08} style={{ height: "100%" }}>
               <div style={{ height: "100%", padding: "28px 24px", background: C.white, borderRadius: 20, boxShadow: "0 4px 16px rgba(0,0,0,.05)", textAlign: "center" }}>
@@ -192,7 +193,7 @@ export default function WindowCityPage({ onQuizOpen }) {
       </section>
 
       {/* Reviews */}
-      <ReviewsSection heading={`Trusted by Homeowners in ${area.name}`} />
+      <ReviewsSection topic="window" heading={`Trusted by Homeowners in ${area.name}`} />
 
       {/* CTA */}
       <section style={{ background: C.navy, padding: "80px 24px", textAlign: "center" }}>
@@ -201,7 +202,7 @@ export default function WindowCityPage({ onQuizOpen }) {
             Ready for Clear Windows in {area.name}?
           </h2>
           <p style={{ fontSize: 18, fontWeight: 500, color: `${C.cream}bb`, marginBottom: 32, maxWidth: 600, margin: "0 auto 32px" }}>
-            Get a Quick and Easy Quote. 850+ families served. 290+ five-star reviews.
+            Get a Quick and Easy Quote. {STATS.families}+ families served. {STATS.reviews}+ five-star reviews.
           </p>
           <button onClick={onQuizOpen} style={{
             display: "inline-flex", alignItems: "center", gap: 12,

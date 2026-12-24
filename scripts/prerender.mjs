@@ -9,7 +9,11 @@ import { pathToFileURL } from "node:url";
 
 const root = path.resolve(import.meta.dirname, "..");
 const dist = path.join(root, "dist");
-const template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
+const { STATS } = await import(pathToFileURL(path.join(root, "src", "data", "siteStats.js")).href);
+const fill = text => text.replaceAll("%FAMILIES%", STATS.families).replaceAll("%REVIEWS%", STATS.reviews);
+const template = fill(fs.readFileSync(path.join(dist, "index.html"), "utf8"));
+const llms = path.join(dist, "llms.txt");
+fs.writeFileSync(llms, fill(fs.readFileSync(llms, "utf8")));
 const { render } = await import(pathToFileURL(path.join(root, "dist-server", "entry-server.js")).href);
 const { SERVICES, AREAS, DOMAIN } = await import(pathToFileURL(path.join(root, "src", "data", "siteData.js")).href);
 
