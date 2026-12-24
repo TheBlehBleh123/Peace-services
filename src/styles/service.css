@@ -1,0 +1,63 @@
+/* Service pages only (/services/...). Everything else comes from site.css. */
+.service-page{--gap:clamp(68px,9vw,140px)}
+
+/* the main photo runs to the edge of the screen and fills the height of its section */
+.service-page .fill{align-self:stretch;min-height:560px;margin:calc(var(--gap)*-1) calc(var(--pad)*-1) calc(var(--gap)*-1) 0;position:relative}
+.service-page .fill img{position:absolute;inset:0;height:100%;aspect-ratio:auto;border-radius:0}
+
+/* wide photos keep the wide column when they sit on the left */
+@media(min-width:821px){.service-page .split.flip:has(.land){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+
+/* quote band in the middle of the page */
+.service-page .ask{background:var(--navy);color:var(--cream)}
+.service-page .ask>div{display:grid;gap:20px;justify-items:start}
+.service-page .ask h3{font-size:clamp(34px,4.2vw,62px);line-height:1.04;max-width:14em}
+.service-page .ask p{font-size:20px;max-width:32em}
+.service-page .ask .acts{margin-top:10px}
+.service-page .ask.with{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(40px,6vw,110px);align-items:center}
+.service-page .ask img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px}
+.service-page .ask figcaption{margin-top:12px}
+
+.service-page .night{background:var(--deep)}
+.service-page .night img{aspect-ratio:3/2}
+.service-page .faq{background:#fff}
+.service-page .pills{background:#e6e6e6}
+.service-page .svc>.h{font-size:clamp(32px,3.7vw,56px);margin-bottom:clamp(28px,3.5vw,52px)}
+.service-page .missing{min-height:70svh;padding-top:160px;display:grid;gap:18px;align-content:center;justify-items:start}
+
+@media(max-width:820px){
+ .service-page{--gap:54px}
+ .service-page .fill{min-height:0;margin:0 calc(var(--pad)*-1) -54px}
+ .service-page .fill img{position:static;height:auto;aspect-ratio:1/1}
+ .service-page .ask.with{grid-template-columns:minmax(0,1fr);gap:36px}
+ .service-page .ask .acts{width:100%;display:grid;gap:10px}
+ .service-page .shots.night{gap:14px}
+}
+
+/* keep the crew's head in view when a clip is cropped */
+.site .service-page video[poster$="bird.jpg"],.site .service-page img[src="/media/bird.jpg"]{object-position:50% 6%}
+.site .service-page video[poster$="solar.jpg"],.site .service-page img[src="/media/solar.jpg"]{object-position:50% 0}
+.service-page h1{text-wrap:balance}
+.service-page .hero p{text-wrap:pretty}
+/* menu words stay readable over a bright part of the clip */
+@media(min-width:821px){.service-page .hero.tall::before{background:linear-gradient(90deg,var(--deep) 56%,#26314600 78%),linear-gradient(#263146e0,#263146cc 72px,#26314600 210px)}}
+
+@media(max-width:820px){
+ .service-page .hero.tall .txt{padding-top:30svh}
+ .service-page.window .hero.tall video{object-position:50% 100%}
+ .service-page .rev header .stars{gap:7px}
+ .service-page .rev header .stars svg+svg{width:96px}
+ .service-page .hero.tall::before{background:linear-gradient(#263146b8,#26314626 16%,#26314633 19svh,#263146cc 31svh,#263146e6 42svh,var(--deep) 54svh)}
+ .service-page .pills>div a{padding:0 13px;font-size:17px}
+}
+@media(min-width:600px) and (max-width:820px){
+ .service-page .hero.tall::before{background:linear-gradient(#263146b8,#26314626 14%,#26314600 30svh,var(--deep) 57svh)}
+ .service-page .fill img{aspect-ratio:4/3}
+ .service-page.window .hero.tall video{object-position:50% 62%}
+ .service-page .wall.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .service-page .wall.n3 .pane{height:50vw}
+}
+
+/* bird proofing opens with the problem: droppings under a panel */
+.service-page .reel{position:relative}.service-page .reel video{object-position:50% 4%}.service-page .reel .pz{position:absolute;right:14px;bottom:14px}
+@media(max-width:820px){.service-page.bird .hero .bg{top:-24svh;height:80svh}.service-page.bird .hero.inner .txt{padding-top:32svh}.service-page.bird .hero.inner::before{background:linear-gradient(#263146b8,#26314626 16%,#26314633 22svh,#263146e6 34svh,var(--deep) 52svh)}}

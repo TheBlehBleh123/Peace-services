@@ -31,14 +31,15 @@ export function Clip({ name, phone, poster = name }) {
     v.muted = true;
     let seen = false;
     const sync = () => {
-      if (!seen || isPaused() || navigator.connection?.saveData) return v.pause();
+      if (!seen || document.readyState !== "complete" || isPaused() || navigator.connection?.saveData) return v.pause();
       if (!v.src) v.src = `/media/${phone && window.matchMedia(PHONE_MQ).matches ? phone : name}.mp4`;
       v.play().catch(() => {});
     };
     const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }, { rootMargin: "120px" });
     io.observe(v);
+    window.addEventListener("load", sync); // the page itself comes first, then the clips
     const off = onPause(sync);
-    return () => { io.disconnect(); off(); };
+    return () => { io.disconnect(); window.removeEventListener("load", sync); off(); };
   }, [name, phone]);
   return <video ref={ref} muted loop playsInline preload="none" poster={`/media/${poster}.jpg`} aria-hidden="true" tabIndex={-1} />;
 }

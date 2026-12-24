@@ -1,0 +1,93 @@
+/* Bird proofing and Christmas light city pages. Everything shared lives in site.css. */
+
+/* numbered steps: the numbers are CSS so the page keeps its exact words */
+.birds-page .count-up,.xmas-page .count-up{counter-reset:n}
+.birds-page .count-up li,.xmas-page .count-up li{counter-increment:n}
+.birds-page .count-up li::before,.xmas-page .count-up li::before{content:counter(n);font:600 34px/1 Fraunces,serif;color:var(--sun)}
+
+/* no single word left alone on the last line */
+.birds-page p,.xmas-page p,.birds-page li span,.xmas-page li span{text-wrap:pretty}
+
+
+/* ---- bird proofing ---- */
+.birds-page .how{align-items:center;row-gap:clamp(56px,8vw,120px)}
+.birds-page .lead{display:grid;gap:34px}
+.birds-page .how .steps{gap:26px}.birds-page .how .steps strong{display:block;font:600 26px/1.2 Fraunces,serif}
+.birds-page .reel{position:relative;width:100%;max-width:560px;justify-self:end}
+.birds-page .reel video{object-position:50% 4%}
+.birds-page .reel .pz{position:absolute;right:14px;bottom:14px}
+.birds-page .pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.birds-page .pair>div{display:grid;gap:26px;align-content:start}
+@media(min-width:821px){
+ /* the problem photo starts further right, so the droppings aren't behind the headline */
+ .birds-page .hero .bg{width:66%}
+ .birds-page .hero::before{background:linear-gradient(90deg,var(--deep) 34%,#263146d9 44%,#26314640 58%,#26314600 70%),linear-gradient(#263146b3,#26314600 22%)}
+ .birds-page .hero .txt{max-width:min(46vw,720px)}
+ .birds-page .how{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .birds-page .split.with{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+}
+
+/* ---- Christmas lights ---- */
+.xmas-page .ideas{grid-template-columns:minmax(0,1fr);gap:clamp(30px,4vw,60px)}
+.xmas-page .ideas h2{max-width:15em}
+.xmas-page .ideas .body{max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,4vw,56px) clamp(40px,6vw,110px)}
+.xmas-page .ideas strong,.xmas-page .works strong{display:block;font:600 clamp(24px,2vw,30px)/1.2 Fraunces,serif;letter-spacing:-.02em;margin-bottom:8px}
+.xmas-page .works strong{font-size:clamp(23px,1.6vw,28px)}
+.xmas-page .gallery{background:#10141d;color:var(--cream)}
+.xmas-page .shots{max-width:1360px;margin-inline:auto;align-items:end}
+.xmas-page .gallery p{max-width:1360px;margin:28px auto 0}
+.xmas-page .works{grid-template-columns:minmax(0,1fr);gap:clamp(30px,4vw,60px)}
+.xmas-page .works .steps{max-width:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px clamp(24px,3vw,48px)}
+.xmas-page .works li{grid-template-columns:minmax(0,1fr);align-content:start;gap:16px;padding-top:22px;border-top:1.5px solid #3d4b6533}
+.xmas-page .works li::before{color:#566a58;font-size:46px}
+
+/* the lit roofline fills the right side, close to its real size. Only its left edge fades, so the text stays on plain navy. */
+@media(min-width:821px){
+ .xmas-page .hero.inner{min-height:min(88svh,690px)}
+ .xmas-page .hero .bg{width:min(60%,1152px);mask:linear-gradient(90deg,#0000,#000 18%)}
+ .xmas-page .hero::before{z-index:0;background:none}
+ .xmas-page .hero::after{content:"";position:absolute;z-index:1;inset:0 0 auto;height:170px;background:linear-gradient(#263146d9,#26314600)}
+ .xmas-page .hero .txt{max-width:min(37vw,640px)}
+ /* La Quinta's wreath sits at the very top of its photo: start the photo lower so the menu doesn't cover it */
+ .xmas-page.la-quinta .hero .bg{top:64px;height:calc(100% - 64px);mask:linear-gradient(90deg,#0000,#000 18%),linear-gradient(#0000,#000 90px);mask-composite:intersect}
+ .xmas-page .hero h1{font-size:clamp(38px,4.2vw,68px)}
+ .xmas-page .shots{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+}
+@media(max-width:820px){
+ .birds-page .hero.inner::before{background:linear-gradient(#263146b8,#26314626 14%,#26314600 30svh,#263146b8 42svh,var(--deep) 52svh)}
+ .birds-page .how,.birds-page .pair{grid-template-columns:minmax(0,1fr)}
+ .birds-page .how{row-gap:34px}.birds-page .reel{justify-self:start}
+ .birds-page .pair{gap:54px}.birds-page .pair>div{gap:18px}
+ .birds-page .how .done{max-width:560px;order:1}
+ .xmas-page .hero.inner{min-height:0}
+ .xmas-page .hero .bg{top:60px;height:min(78vw,46svh);mask:linear-gradient(#0000,#000 14%,#000 82%,#0000)}
+ .xmas-page .hero::before{background:none}
+ .xmas-page .hero.inner .txt{padding-top:calc(min(78vw,46svh) + 56px)}
+ .xmas-page .ideas .body{grid-template-columns:minmax(0,1fr);gap:26px}
+ .xmas-page .works .steps{grid-template-columns:minmax(0,1fr);gap:24px}
+ .xmas-page .works li{grid-template-columns:44px minmax(0,1fr)}
+}
+
+/* tablets: use the width instead of stretching the phone layout */
+@media(min-width:600px) and (max-width:820px){
+ .birds-page .hero .acts,.xmas-page .hero .acts{display:flex}
+ .birds-page .close .btn,.xmas-page .close .btn{width:auto}
+ .birds-page .facts,.xmas-page .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .birds-page .how{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 36px}
+ .birds-page .how .done{order:0}
+ .xmas-page .ideas .body,.xmas-page .works .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px}
+}
+/* small laptops: both buttons stay on one line, and the bird text stays off the droppings */
+@media(min-width:821px) and (max-width:1180px){
+ .xmas-page .hero .btn{padding:0 20px;font-size:17px}
+ .birds-page .hero p{max-width:40vw}
+}
+/* narrow heroes: the city sits on its own breadcrumb line together with its arrow */
+@media(max-width:480px),(min-width:821px) and (max-width:1180px){
+ .xmas-page .crumbs{display:grid;grid-template-columns:auto 15px 1fr;gap:0 10px}
+ .xmas-page .crumbs span{grid-column:2/4}.xmas-page .crumbs .ar:last-of-type{justify-self:end}
+}
+@media(max-width:480px){
+ .birds-page.desert-hot-springs .crumbs{display:grid;grid-template-columns:auto 15px 1fr;gap:0 10px}
+ .birds-page.desert-hot-springs .crumbs span{grid-column:2/4}.birds-page.desert-hot-springs .crumbs .ar:last-of-type{justify-self:end}
+}

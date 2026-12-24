@@ -276,3 +276,15 @@ h1 .eyebrow{margin-bottom:14px}
 
 @media(min-width:821px){.nav>div>a:not(.btn){display:inline-flex;align-items:center;min-height:44px}}
 @media(max-width:820px){.hero:not(.inner)::before{background:linear-gradient(#263146b8,#26314626 16%,#26314633 24%,#263146e6 46svh,var(--deep) 60svh)}.foot .end{flex-direction:column;align-items:flex-start}}
+
+/* fixes shared by every page */
+.foot .cols a{min-width:44px}
+.rev header .stars svg[width]{width:26px;height:26px}
+.rev header .stars:first-child{margin:0 0 14px}
+.site :is(.split,.pair,.pills,.rev,.where,.svc,.story):not(.navy) :focus-visible{outline-color:var(--navy)}
+@media(max-width:820px){
+ .nav .drop{display:none}
+ .hero,.hero.inner{padding-inline:var(--pad)}
+ .foot{padding-inline:var(--pad)}
+ .mv{margin-inline:calc(var(--pad)*-1)}
+}

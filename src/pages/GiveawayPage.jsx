@@ -1,7 +1,7 @@
 // src/pages/GiveawayPage.jsx
 //
 // Peace holiday "home transformation" giveaway — conversion landing page.
-// Brand: navy #3d4b65, sage #8a9d89, cream #f4f1ea; Fraunces / Inter / Space Grotesk.
+// Brand: navy #3d4b65, sage #8a9d89, cream #f4f1ea, gold button #f0c25e; Fraunces / Inter.
 // Holiday-light border on top/left/right (NO bottom), rendered as repeating
 // radial-gradient dots so it scales perfectly at any width (mobile-safe).
 // "What you win" is a Hormozi value stack: MAIN PRIZE (framed in lights) + two BONUSES.
@@ -110,14 +110,13 @@ function Reveal({ children, className = '' }) {
 }
 
 const STYLES = `
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=Archivo+Black&display=swap');
-
+/* Fraunces and Inter are loaded for every page in index.html */
 .pg-root {
-  --navy:#3d4b65; --navy-deep:#333f56; --sage:#8a9d89; --sage-ink:#59705b;
+  --navy:#3d4b65; --navy-deep:#333f56; --sage:#8a9d89; --sage-ink:#566a58; --sun:#f0c25e; --deep:#263146;
   --cream:#f4f1ea; --offwhite:#e6e6e6; --white:#fff;
-  --serif:"Fraunces","Playfair Display",Georgia,serif;
+  --serif:"Fraunces",Georgia,serif;
   --sans:"Inter",system-ui,-apple-system,sans-serif;
-  --disp:"Space Grotesk",sans-serif;
+  --disp:var(--sans);
   font-family:var(--sans); color:var(--navy); background:var(--cream);
   line-height:1.55; min-height:100vh; overflow-x:clip; -webkit-font-smoothing:antialiased;
 }
@@ -150,16 +149,17 @@ const STYLES = `
 .pg-lights .edge.top{animation-delay:.6s;}
 @keyframes pg-tw{0%,100%{opacity:1;}50%{opacity:.72;}}
 @media (prefers-reduced-motion: reduce){.pg-lights .edge{animation:none;}}
+.pg-root :is(a,button):focus-visible{outline:3px solid var(--navy);outline-offset:3px;}
 
 /* ── COUNTDOWN STRIP ─────────────────────────────────────────────────── */
-.pg-strip{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--navy);color:var(--cream);
+.pg-strip{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--deep);color:var(--cream);
   padding:8px 20px 10px;text-align:center;border-bottom:1px solid rgba(255,255,255,.08);}
-.pg-strip .lbl{display:block;font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spacing:.18em;font-size:11px;color:var(--sage);margin-bottom:5px;}
+.pg-strip .lbl{display:block;font-family:var(--disp);font-weight:700;font-size:16px;color:#e9dcc0;margin-bottom:5px;}
 .pg-timer{display:flex;align-items:stretch;justify-content:space-between;gap:10px;max-width:680px;margin:0 auto;}
 .pg-t-unit{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--cream);border-radius:11px;padding:6px 4px 5px;box-shadow:0 6px 16px rgba(0,0,0,.22);}
-.pg-t-num{font-family:'Archivo Black',var(--disp);font-weight:400;font-size:clamp(23px,5.4vw,33px);line-height:1;color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:.01em;}
+.pg-t-num{font-family:var(--serif);font-weight:700;font-size:clamp(23px,5.4vw,33px);line-height:1;color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:.01em;}
 .pg-t-lbl{font-family:var(--disp);font-weight:700;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);opacity:.55;margin-top:3px;}
-.pg-strip .closed-txt{font-family:var(--serif);font-weight:700;font-size:22px;color:#fff;}
+.pg-strip .closed-txt{font-family:var(--serif);font-weight:600;font-size:22px;color:var(--cream);}
 
 /* ── HERO ────────────────────────────────────────────────────────────── */
 .pg-hero{min-height:100vh;min-height:calc(100dvh - 72px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px 0 12px;}
@@ -245,8 +245,9 @@ const STYLES = `
 .pg-field input{width:100%;padding:15px;font-size:16px;border-radius:12px;border:1.5px solid rgba(61,75,101,.2);font-family:var(--sans);font-weight:500;color:var(--navy);background:var(--cream);}
 .pg-field input:focus{outline:none;border-color:var(--sage);box-shadow:0 0 0 3px rgba(138,157,137,.22);background:#fff;}
 .pg-error{background:#f6ecec;color:#9c4a42;border:1px solid #e6cbc7;border-radius:12px;padding:11px 13px;font-size:14px;margin-bottom:13px;font-weight:600;}
-.pg-cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;width:100%;background:var(--sage);color:var(--navy);border:none;cursor:pointer;padding:20px 30px;border-radius:999px;font-family:var(--disp);font-weight:700;font-size:17px;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 18px 42px rgba(138,157,137,.55);transition:all .3s cubic-bezier(.22,1,.36,1);}
-.pg-cta:hover{background:var(--navy);color:var(--cream);transform:translateY(-2px);}
+.pg-cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;width:100%;background:var(--sun);color:#1e2839;border:none;cursor:pointer;min-height:60px;padding:0 30px;border-radius:999px;font-family:var(--sans);font-weight:600;font-size:18px;transition:background-color .16s,transform .16s cubic-bezier(.22,1,.36,1);}
+.pg-cta:hover{background:#f7d587;}
+.pg-cta:active{transform:scale(.98);}
 .pg-cta:disabled{opacity:.6;cursor:default;transform:none;}
 .pg-fine{text-align:center;color:rgba(61,75,101,.65);font-size:12.5px;margin-top:14px;}
 .pg-fine a{color:var(--sage-ink);font-weight:600;}
@@ -265,22 +266,22 @@ const STYLES = `
 /* states */
 .pg-state{text-align:center;}
 .pg-badge{font-size:44px;}
-.pg-state h2{font-family:var(--serif);font-weight:700;color:var(--navy);font-size:clamp(25px,4vw,36px);margin:8px 0;}
-.pg-state p{font-weight:500;color:rgba(61,75,101,.75);font-size:16.5px;margin:0 auto 8px;max-width:44ch;line-height:1.6;}
+.pg-state h2{font-family:var(--serif);font-weight:600;letter-spacing:-.025em;line-height:1.05;color:var(--navy);font-size:clamp(34px,4.6vw,56px);margin:8px 0 14px;}
+.pg-state p{font-weight:500;color:var(--navy);font-size:18px;margin:0 auto 8px;max-width:44ch;line-height:1.6;text-wrap:balance;}
 .pg-linkrow{display:flex;gap:8px;margin:18px 0 8px;}
 .pg-linkrow input{flex:1;padding:14px 13px;font-size:14px;border-radius:12px;border:1.5px solid rgba(61,75,101,.2);background:var(--cream);color:var(--navy);font-weight:500;}
-.pg-copy{width:auto;padding:14px 22px;font-size:13px;white-space:nowrap;}
+.pg-copy{width:auto;padding:0 22px;font-size:17px;white-space:nowrap;}
 .pg-entries{background:rgba(138,157,137,.15);border:1px solid rgba(138,157,137,.42);border-radius:16px;padding:18px;margin:18px 0;}
 .pg-stat-num{font-family:var(--serif);font-weight:700;color:var(--sage-ink);font-size:46px;line-height:1;}
 .pg-stat-lbl{font-family:var(--disp);text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:var(--sage-ink);margin-top:5px;font-weight:700;}
 .pg-shares{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:8px;}
-.pg-share{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:12px 17px;border-radius:999px;font-family:var(--disp);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:var(--navy);color:var(--cream);border:none;cursor:pointer;}
+.pg-share{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:48px;padding:0 20px;border-radius:999px;font-family:var(--sans);font-weight:600;font-size:17px;background:var(--navy);color:var(--cream);border:none;cursor:pointer;}
 .pg-share:hover{background:var(--navy-deep);}
 .pg-ig-note{margin-top:10px;font-family:var(--sans);font-weight:600;font-size:13px;color:var(--sage-ink);}
 
 .pg-footer{background:var(--cream);border-top:1px solid rgba(61,75,101,.12);padding:26px 0 30px;text-align:center;}
-.pg-footer .np{font-family:var(--disp);font-weight:700;letter-spacing:.18em;color:var(--navy);font-size:12px;text-transform:uppercase;}
-.pg-footer p{color:rgba(61,75,101,.6);font-size:12px;margin:9px auto 0;max-width:60ch;line-height:1.6;}
+.pg-footer .np{font-family:var(--disp);font-weight:600;color:var(--navy);font-size:17px;}
+.pg-footer p{color:var(--navy);font-size:16px;margin:9px auto 0;max-width:60ch;line-height:1.6;text-wrap:balance;}
 .pg-footer a{color:var(--sage-ink);font-weight:600;}
 
 /* ── MOBILE ──────────────────────────────────────────────────────────── */

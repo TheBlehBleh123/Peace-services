@@ -1,0 +1,78 @@
+/* City pages for windows (/window-cleaning/<city>, .windows-page) and solar (/areas/<city>, .solar-page). Everything else comes from site.css. */
+
+/* long city text next to a photo: the photo starts level with the heading */
+.city-page .split.with.cream{align-items:start}
+.city-page .split.white figure.clip video{aspect-ratio:1}
+.city-page p{text-wrap:pretty}
+.city-page .faq{background:#fff}
+
+/* proof points: a light sage band, so they don't melt into the dark hero */
+.windows-page .facts{background:#c9d3c8;color:var(--deep)}
+
+/* three local problems, side by side under a wide heading */
+.windows-page .trio{background:var(--deep);color:var(--cream)}
+.windows-page .trio h2{font-size:clamp(32px,4.4vw,64px);max-width:15em}
+.windows-page .trio>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,64px);margin-top:clamp(32px,4.5vw,64px)}
+.windows-page .trio p{border-top:3px solid var(--sun);padding-top:20px}
+.windows-page .trio strong{display:block;margin-bottom:10px;font:600 clamp(24px,2vw,30px)/1.15 Fraunces,Georgia,serif;letter-spacing:-.02em}
+
+/* two short answers next to each other */
+.city-page .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(40px,7vw,120px);align-items:start}
+.city-page .pair>div{display:grid;gap:20px}
+.city-page .pair :is(h2,h3){font-size:clamp(32px,3.2vw,48px);line-height:1.02;letter-spacing:-.025em}
+.city-page .pair a{padding:10px 0;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+
+/* solar: the four services */
+.solar-page .svc h2{margin-bottom:clamp(28px,4vw,56px)}
+.solar-page .pane p{display:block}
+
+.lost{min-height:60vh;padding-top:150px;display:grid;gap:16px;justify-items:start;align-content:center}
+.lost a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
+
+@media(max-width:1000px){.windows-page .trio>div{grid-template-columns:minmax(0,1fr)}.solar-page .wall{grid-template-columns:repeat(2,minmax(0,1fr))}.solar-page .pane{height:52vw}}
+@media(max-width:820px){.city-page .pair{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.solar-page .wall{grid-template-columns:minmax(0,1fr)}.solar-page .pane{height:74vw}}
+
+
+.solar-page .pane:nth-child(4) img{object-position:64% 50%}
+
+@media(max-width:820px){
+ /* heading, then photo, then text, so a long read is never one grey block */
+ .city-page .split.with .side{display:contents}
+ .city-page .split.with .body{order:2}
+ .city-page .split.with figure{order:1}
+ /* the breadcrumb stays on one line */
+ .city-page .crumbs{flex-wrap:nowrap;gap:6px;max-width:100%;white-space:nowrap}
+ .city-page .crumbs .ar{flex:none}
+ .city-page .crumbs a{flex:none}
+ .city-page .crumbs span{overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:600px){.solar-page .pane:not(:nth-child(4))::before{background:linear-gradient(#131a2800 22%,#131a2899 52%,#131a28eb)}}
+@media(min-width:601px) and (max-width:820px){.city-page .split figure img{aspect-ratio:3/2}.city-page .split figure.clip video{aspect-ratio:1}}
+
+/* never split inside these: "in <city>" goes to the next line as one piece */
+.city-page .nb{display:inline-block}
+.city-page .close p{max-width:44em}
+
+@media(max-width:600px){
+ /* the clips are bright: darker behind the breadcrumb */
+ .city-page .hero.inner::before{background:linear-gradient(#263146b8,#26314626 18%,#26314640 26%,#263146e6 37svh,var(--deep) 52svh)}
+ .windows-page .hero.inner .txt{padding-top:37svh}
+ .windows-page .hero.tall video{object-position:50% 100%} /* the squeegee, not the house */
+ .solar-page .hero.inner::before{background:linear-gradient(#263146b8,#26314626 16%,#26314640 22%,#263146e6 34svh,var(--deep) 50svh)}
+ .solar-page .hero.inner .txt{padding-top:34svh}
+ .city-page .inner h1{font-size:min(8.9vw,46px)}
+ /* pause button beside the stars, so the heading gets the full width */
+ .city-page .rev header{position:relative}
+ .city-page .rev header .stars{padding-right:56px}
+ .city-page .rev header .pz{position:absolute;top:-10px;right:0}
+}
+
+/* computers: the clip starts under the menu, so the menu never covers the cleaner's face */
+@media(min-width:821px){
+ .solar-page .hero.tall video{top:86px;height:calc(100% - 86px);object-position:50% 0}
+ .solar-page .hero.tall::before{background:linear-gradient(90deg,var(--deep) 56%,#26314600 70%)}
+}
+
+
+
