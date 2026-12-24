@@ -6,13 +6,15 @@ export const PHONE_MQ = "(max-width:820px)";
 const calm = () => window.matchMedia("(prefers-reduced-motion:reduce)").matches;
 
 let paused = false;
+let heroPaused = false; // the clip behind a headline always starts by itself (Jack 12/24), even with Reduce Motion on; its pause button still works
 let ready = false;
 const subs = new Set();
 const init = () => { if (!ready && typeof window !== "undefined") { ready = true; paused = calm(); } };
 export const isPaused = () => { init(); return paused; };
-export const togglePaused = () => { init(); paused = !paused; subs.forEach(f => f()); };
+export const isHeroPaused = () => heroPaused;
+export const togglePaused = hero => { init(); paused = heroPaused = !(hero === true ? heroPaused : paused); subs.forEach(f => f()); };
 export const onPause = f => { subs.add(f); return () => subs.delete(f); };
-export const usePaused = () => useSyncExternalStore(onPause, isPaused, () => false);
+export const usePaused = hero => useSyncExternalStore(onPause, hero ? isHeroPaused : isPaused, () => false);
 
 // What moves, and how. Add data-a="rise" by hand for anything else.
 const KINDS = {

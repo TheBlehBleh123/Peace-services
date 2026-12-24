@@ -288,3 +288,7 @@ h1 .eyebrow{margin-bottom:14px}
  .foot{padding-inline:var(--pad)}
  .mv{margin-inline:calc(var(--pad)*-1)}
 }
+
+/* phones that refuse to start videos: a moving picture takes the video's place, and the browser's own play button stays hidden */
+.hero .stand{position:absolute;top:0;right:0;width:100%;height:64svh;object-fit:cover;object-position:58% 30%}
+.site video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}

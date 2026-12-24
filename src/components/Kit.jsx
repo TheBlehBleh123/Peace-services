@@ -5,7 +5,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { STATS } from "../data/siteStats.js";
 import { PHONE, PHONE_LINK, PLANS, trackPhoneClick } from "../data/siteData";
-import { isPaused, onPause, togglePaused, usePaused, PHONE_MQ } from "../lib/motion";
+import { isHeroPaused, isPaused, onPause, togglePaused, usePaused, PHONE_MQ } from "../lib/motion";
 
 const STAR = "M10 1l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L10 15.2 4.4 18.3l1.2-6.3L1 7.6l6.3-.8z";
 export const StarRow = () => (
@@ -14,34 +14,48 @@ export const StarRow = () => (
 export const Arrow = ({ className = "ar" }) => <svg className={className} viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" /></svg>;
 const Mark = ({ on }) => <svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d={on ? "M3 11l5 5 9-12" : "M4 4l12 12M16 4L4 16"} /></svg>;
 
-export function PauseButton({ className = "" }) {
-  const paused = usePaused();
+export function PauseButton({ className = "", hero = false }) {
+  const paused = usePaused(hero);
   return (
-    <button type="button" className={`pz ${className}`} aria-label={paused ? "Play videos" : "Pause videos"} onClick={togglePaused}>
+    <button type="button" className={`pz ${className}`} aria-label={paused ? "Play videos" : "Pause videos"} onClick={() => togglePaused(hero)}>
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d={paused ? "M4 2l13 8-13 8z" : "M4 2h4v16H4zM12 2h4v16h-4z"} /></svg>
     </button>
   );
 }
 
-/** Silent looping clip. Loads only when it's about to be seen; stays a still on data saver or reduced motion. */
-export function Clip({ name, phone, poster = name }) {
+/**
+ * Silent looping clip. Loads only when it's about to be seen; stays a still on data saver or reduced motion.
+ * hero: the clip behind a headline, starts by itself even with reduced motion on.
+ * standIn: moving picture shown on phones that refuse to start videos (iPhone Low Power Mode), until a tap lets the video play.
+ */
+export function Clip({ name, phone, poster = name, hero = false, standIn }) {
   const ref = useRef(null);
+  const [refused, setRefused] = useState(false);
+  const stopped = usePaused(hero);
   useEffect(() => {
     const v = ref.current;
     v.muted = true;
     let seen = false;
     const sync = () => {
-      if (!seen || document.readyState !== "complete" || isPaused() || navigator.connection?.saveData) return v.pause();
+      if (!seen || document.readyState !== "complete" || (hero ? isHeroPaused() : isPaused()) || navigator.connection?.saveData) return v.pause();
       if (!v.src) v.src = `/media/${phone && window.matchMedia(PHONE_MQ).matches ? phone : name}.mp4`;
-      v.play().catch(() => {});
+      v.play().then(() => setRefused(false), e => { if (e.name === "NotAllowedError") setRefused(true); });
     };
+    const retry = () => { if (v.paused) sync(); }; // a tap, or coming back to the page, lets a refused video start
     const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }, { rootMargin: "120px" });
     io.observe(v);
     window.addEventListener("load", sync); // the page itself comes first, then the clips
+    const wake = ["touchend", "click", "visibilitychange"];
+    wake.forEach(t => document.addEventListener(t, retry));
     const off = onPause(sync);
-    return () => { io.disconnect(); window.removeEventListener("load", sync); off(); };
-  }, [name, phone]);
-  return <video ref={ref} muted loop playsInline preload="none" poster={`/media/${poster}.jpg`} aria-hidden="true" tabIndex={-1} />;
+    return () => { io.disconnect(); window.removeEventListener("load", sync); wake.forEach(t => document.removeEventListener(t, retry)); off(); };
+  }, [name, phone, hero]);
+  return (
+    <>
+      <video ref={ref} muted loop playsInline preload="none" poster={`/media/${poster}.jpg`} aria-hidden="true" tabIndex={-1} />
+      {standIn && refused && !stopped && window.matchMedia(PHONE_MQ).matches && <img className="stand" src={`/media/${standIn}.webp`} alt="" aria-hidden="true" />}
+    </>
+  );
 }
 
 /** Calls without adding a second phone link or more words to the page. Label comes from CSS. */
@@ -59,7 +73,7 @@ export const Badge = () => <div className="stars"><StarRow /><span>{STATS.review
 export function PageHero({ crumbs, eyebrow, title, sub, clip, phoneClip, img, caption, onQuizOpen }) {
   return (
     <header className={`hero inner ${clip && !phoneClip ? "tall" : ""}`}>
-      {clip ? <Clip name={clip} phone={phoneClip} poster={clip === "hero-wide" ? "hero-video" : clip} /> :
+      {clip ? <Clip hero name={clip} phone={phoneClip} poster={clip === "hero-wide" ? "hero-video" : clip} /> :
         <img className="bg" src={img.src} alt={img.alt} width={img.width} height={img.height} fetchPriority="high" style={{ objectPosition: img.position }} />}
       <div className="txt">
         <nav className="crumbs" aria-label="Breadcrumb">
@@ -75,7 +89,7 @@ export function PageHero({ crumbs, eyebrow, title, sub, clip, phoneClip, img, ca
         <Badge />
         {caption && <p className="cap">{caption}</p>}
       </div>
-      {clip && <PauseButton className="pause" />}
+      {clip && <PauseButton hero className="pause" />}
     </header>
   );
 }

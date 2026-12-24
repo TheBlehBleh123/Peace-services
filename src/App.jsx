@@ -30,14 +30,14 @@ export default function App({ onQuizOpen }) {
   return (
     <main>
       <div className="hero" id="top">
-        <Clip name="hero-wide" phone="hero-phone" poster="hero-video" />
+        <Clip hero name="hero-wide" phone="hero-phone" poster="hero-video" standIn="hero-phone" />
         <div className="txt">
           <h1><span className="eyebrow">Window &amp; Solar Panel Cleaning in the Coachella Valley</span>{" "}Coachella Valley Homeowners — Never worry about cleanings again</h1>
           <p>We believe Exterior Cleanings should bring you peace of mind. We bring a new standard of service that's as reliable as the Desert Sun.</p>
           <div className="acts"><button type="button" className="btn main" onClick={onQuizOpen}>Get a Quick and Easy Quote</button><CallButton /></div>
           <Badge />
         </div>
-        <PauseButton className="pause" />
+        <PauseButton hero className="pause" />
       </div>
 
       <section className="svc" id="services">
