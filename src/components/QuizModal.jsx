@@ -249,7 +249,7 @@ export default function QuizModal({ onClose }) {
                 <label style={{ display: 'flex', gap: 12, alignItems: 'flex-start', cursor: 'pointer', fontSize: 15, lineHeight: 1.5, color: C.navy }}>
                   <input type="checkbox" name="newsletter_opt_in" checked={newsletter} onChange={e => setNewsletter(e.target.checked)}
                     style={{ width: 22, height: 22, flex: '0 0 auto', margin: '1px 0 0', accentColor: C.navy, cursor: 'pointer' }} />
-                  <span>Yes, you can contact me with offers from Peace. I can unsubscribe at any time. (Optional)</span>
+                  <span>Yes, you can contact me with offers from Peace. I can unsubscribe at any time.</span>
                 </label>
               </div>
               <button className="quiz-next submit" disabled={!formValid} onClick={handleSubmit}>
